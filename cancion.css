@@ -1,0 +1,95 @@
+/* Crear una canción con Piano Genie: tocar 4 notas, carga de la IA y canción lista (1920x1080, una sola página con 3 fases) */
+
+html, body, .stage { background: #121212; }
+
+.cc-fases { position: absolute; inset: 0; }
+.cc-fase { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(18px); transition: opacity .45s ease, transform .6s cubic-bezier(.16, 1, .3, 1), visibility 0s .45s; pointer-events: none; }
+.cc-fase.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+.cc-fase.sale { opacity: 0; transform: translateY(-14px); }
+.cc-fase > * { position: absolute; }
+
+/* ---------- encabezado (fases 2 y 3) ---------- */
+.cc-num { width: 63px; height: 63px; border-radius: 50px; background: #ff3d9a; }
+.cc-num span { position: absolute; left: 0; right: 0; top: 4px; text-align: center; font: 400 48px/normal 'Russo One', sans-serif; color: #fff; }
+.cc-titulo { font: 700 44px/normal 'Orbitron', sans-serif; letter-spacing: -.88px; color: #f4f0f5; white-space: nowrap; margin: 0; }
+.cc-sub { font: 400 24px/normal 'Chakra Petch', sans-serif; color: #fff; white-space: nowrap; margin: 0; }
+.cc-panel { box-sizing: border-box; border: 2px solid #6f51ad; border-radius: 10px; background: rgba(4, 36, 61, .3); }
+.cc-cancion { display: flex; align-items: baseline; gap: 30px; white-space: nowrap; }
+.cc-cancion b { font: 700 30px/normal 'Orbitron', sans-serif; letter-spacing: -.3px; color: #f4f0f5; }
+.cc-cancion span { font: 400 20px/normal 'Chakra Petch', sans-serif; color: #a8a1ae; }
+
+/* ---------- piano roll ---------- */
+.cc-roll-bloque { width: 1224px; height: 350px; }
+.cc-leyenda { position: absolute; left: 0; top: -3px; display: flex; align-items: center; gap: 12px; font: 400 15px/19px 'Space Grotesk', sans-serif; color: #d9d3dc; white-space: nowrap; }
+.cc-leyenda i { display: inline-block; width: 17px; height: 19px; border-radius: 3px; margin-right: -4px; }
+.cc-leyenda .vos { background: #ff3d9a; }
+.cc-leyenda .ia { background: #7afff6; margin-left: 18px; }
+.cc-cuenta { position: absolute; right: 34px; top: 1px; font: 400 16px/normal 'Chakra Petch', sans-serif; color: #fff; white-space: nowrap; }
+.cc-roll { position: absolute; left: 0; top: 29px; width: 1224px; height: 302px; box-sizing: border-box; border: 1px solid #2a2733; border-radius: 16px; background: rgba(137, 53, 255, .27); overflow: hidden; }
+.cc-roll .lin { position: absolute; top: 0; width: 1px; height: 300px; background: #3a00ff; }
+.cc-roll .nota { position: absolute; width: 32.6px; height: 12.1px; border-radius: 3px; opacity: .9; animation: cc-nota .45s cubic-bezier(.16, 1, .3, 1) backwards; }
+.cc-roll .nota.vos { background: #ff3d9a; }
+.cc-roll .nota.ia { background: #26c3d1; }
+.cc-roll .nota.suena { opacity: 1; filter: brightness(1.5); box-shadow: 0 0 14px currentColor; }
+.cc-roll .nota.vos.suena { color: #ff3d9a; }
+.cc-roll .nota.ia.suena { color: #26c3d1; }
+.cc-roll .cabezal { position: absolute; top: 0; width: 3px; height: 300px; background: #d9d9d9; box-shadow: 0 0 10px rgba(217, 217, 217, .5); }
+@keyframes cc-nota { from { opacity: 0; transform: scale(.4); } }
+
+/* ---------- fase 2: pads en pantalla ---------- */
+.cc-cambiar { box-sizing: border-box; width: 236px; height: 44px; border: 2px solid #6a00ff; border-radius: 999px; background: rgba(150, 74, 249, .47); cursor: pointer; text-decoration: none; }
+.cc-cambiar p { position: absolute; left: 62px; right: 12px; top: 11px; margin: 0; text-align: center; font: 400 15px/normal 'Orbitron', sans-serif; text-transform: uppercase; color: #f4f0f5; white-space: nowrap; }
+.cc-cambiar .ico { position: absolute; left: 4px; top: 3px; width: 35px; height: 35px; border-radius: 50%; background: #b89bff; overflow: hidden; }
+.cc-cambiar .ico img { position: absolute; max-width: none; left: -144.11%; top: -280.58%; width: 417.38%; height: 609.53%; display: block; }
+.cc-ayuda { margin: 0; font: 400 20px/normal 'Chakra Petch', sans-serif; color: #d9d3dc; white-space: nowrap; }
+.cc-ayuda b { font-weight: 700; color: #f4f0f5; }
+.cc-pads { display: flex; gap: 16px; width: 1150px; height: 267px; }
+.cc-pad { box-sizing: border-box; flex: 0 0 275px; height: 265px; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #0e0d12; cursor: pointer; user-select: none; transition: transform .12s ease, filter .12s ease, box-shadow .2s; }
+.cc-pad small { font: 400 16px/normal 'Orbitron', sans-serif; opacity: .75; }
+.cc-pad strong { font: 700 30px/normal 'Orbitron', sans-serif; }
+.cc-pad--1 { background: rgba(255, 61, 154, .85); border: 2px solid #ff3dbf; }
+.cc-pad--2 { background: #4cd3e8; border: 1px solid #4cd3e8; }
+.cc-pad--3 { background: #e4dd59; color: #06040f; }
+.cc-pad--4 { background: #68e73a; border: 1px solid #68e73a; }
+.cc-pad.toca { transform: scale(.955); filter: brightness(1.25); box-shadow: 0 0 40px currentColor; }
+.cc-pad--1.toca { box-shadow: 0 0 40px #ff3dbf; }
+.cc-pad--2.toca { box-shadow: 0 0 40px #4cd3e8; }
+.cc-pad--3.toca { box-shadow: 0 0 40px #e4dd59; }
+.cc-pad--4.toca { box-shadow: 0 0 40px #68e73a; }
+
+/* ---------- fase 3: carga ---------- */
+.cc-caja { box-sizing: border-box; border-radius: 23px; background: rgba(6, 4, 15, .5); }
+.cc-estado { margin: 0; font: 700 32px/normal 'Chakra Petch', sans-serif; color: #4cd3e8; white-space: nowrap; }
+.cc-estado-sub { margin: 0; font: 400 18px/normal 'Chakra Petch', sans-serif; color: #fff; white-space: nowrap; }
+.cc-barra { width: 1124px; height: 12px; border-radius: 999px; background: #2a2733; overflow: hidden; }
+.cc-barra i { display: block; width: 0; height: 12px; border-radius: 999px; background: #4cd3e8; box-shadow: 0 0 14px rgba(76, 211, 232, .6); }
+
+/* ---------- fase 4: canción lista ---------- */
+.cc-etq { margin: 0; font: 400 14px/normal 'JetBrains Mono', monospace; letter-spacing: 1.4px; color: #a8a1ae; }
+.cc-listo { margin: 0; font: 700 44px/normal 'Orbitron', sans-serif; letter-spacing: -.88px; color: #f4f0f5; white-space: nowrap; }
+.cc-listo-sub { margin: 0; font: 400 18px/normal 'Space Grotesk', sans-serif; color: #a8a1ae; white-space: nowrap; }
+.cc-resumen { white-space: nowrap; }
+.cc-resumen p { margin: 0; }
+.cc-resumen .a { font: 400 18px/normal 'Chakra Petch', sans-serif; color: #d9d3dc; }
+.cc-resumen .b { margin-top: 15px; font: 700 30px/36px 'Orbitron', sans-serif; color: #f4f0f5; }
+.cc-resumen .b em { font-style: normal; color: #ff3d9a; }
+.cc-resumen .b u { text-decoration: none; color: #4cd3e8; }
+.cc-resumen .c { margin-top: 21px; font: 400 16px/24px 'Chakra Petch', sans-serif; color: #d1afed; }
+.cc-mascota-escucha { width: 267px; height: 378px; mix-blend-mode: hard-light; pointer-events: none; }
+.cc-mascota-escucha img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cc-botones { width: 282px; height: 131px; }
+.cc-boton { position: absolute; left: 5px; box-sizing: border-box; width: 272px; height: 56px; border: 2px solid rgba(255, 255, 255, .43); border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform .15s ease, filter .15s ease; }
+.cc-boton:active { transform: scale(.97); }
+.cc-boton p { position: absolute; left: 62px; right: 10px; top: 16px; margin: 0; text-align: center; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.cc-boton img { position: absolute; left: 16px; top: 10px; width: 33.8px; height: 33.8px; }
+.cc-boton--1 { top: 0; background: #4cd3e8; }
+.cc-boton--1 p { font: 700 14px/normal 'Orbitron', sans-serif; color: #06040f; }
+.cc-boton--2 { top: 66px; background: #e4dd59; }
+.cc-boton--2 p { font: 700 13px/normal 'Orbitron', sans-serif; color: #06040f; }
+
+/* ---------- gif de la perilla (abajo a la derecha): aparece un rato después de que suena la canción ---------- */
+.stage > .h2-perilla { position: absolute; display: block; overflow: hidden; cursor: pointer; width: 128px; height: 119px; left: 1760px; top: 951px; }
+.stage > .h2-perilla img { position: absolute; display: block; max-width: none; left: -25.76%; top: -63.62%; width: 138.38%; height: 264.73%; }
+.stage > .h2-perilla.esperar { display: none; }
+html.perilla-lista .stage > .h2-perilla.esperar { display: block; animation: cc-gif-aparece .9s cubic-bezier(.16, 1, .3, 1) backwards; }
+@keyframes cc-gif-aparece { from { opacity: 0; translate: 0 22px; scale: .9; } }

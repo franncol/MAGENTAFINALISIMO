@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="transicion.js"></script>
+  <title>Magenta llevado a la práctica | Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;600;700;900&family=Russo+One&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="n3.css">
+  <link rel="stylesheet" href="transicion.css">
+</head>
+<body data-sig="quiz-aviso.html">
+  <div class="stage" id="stage">
+    <img class="glich" src="assets/n1hd/fondo.png" alt="">
+    <main class="diseno">
+      <h1 class="mp-titulo">Magenta llevado a la práctica</h1>
+      <p class="mp-sub">Proceso creativo del albúm</p>
+      <p class="mp-bajada mp-bajada--grande">Si bien la banda afirma el uso de la IA en la creación de su música, no todo es tan sencillo como parece.</p>
+
+      <section class="mp-card pr-card pr-card--naranja" id="c1" style="left:77px" role="button" tabindex="0">
+        <p class="mp-card__titulo mp-front" style="left:156.5px;color:#d45008">Generación</p>
+        <div class="mp-front" style="position:absolute;left:22px;top:97px;width:322px;height:307px;overflow:hidden"><img src="assets/n3/ico-generacion.png" alt="" style="left:-30.38%;top:-68.98%;width:158.52%;height:235.02%"></div>
+        <p class="mp-back mp-back__titulo" style="left:156.5px;top:30px;color:#d45008">Generación</p>
+        <p class="mp-back mp-back__texto pr-texto" style="--c2:#d45008"><b>Google Magenta</b> funcionó como un <b>generador</b> de <b>partituras</b> y <b>no</b> como un <b>productor musical</b>. Arrojó miles de fragmentos sueltos, obligando a los artistas a revisar una inmensa cantidad de material donde el 90% era totalmente inservible.</p>
+      </section>
+      <div class="mp-flecha" style="left:471px"><img src="assets/n3/flecha.svg" alt=""></div>
+      <section class="mp-card pr-card pr-card--amarilla" id="c2" style="left:536.5px" role="button" tabindex="0">
+        <p class="mp-card__titulo mp-front" style="left:141.5px;color:#e4dd59">Selección</p>
+        <div class="mp-front" style="position:absolute;left:24px;top:110px;width:320px;height:326px;overflow:hidden"><img src="assets/n3/ico-seleccion.png" alt="" style="left:-26.99%;top:-55.71%;width:153.86%;height:213.45%"></div>
+        <p class="mp-back mp-back__titulo" style="left:139.5px;top:30px;color:#e4dd59">Selección</p>
+        <p class="mp-back mp-back__texto pr-texto" style="--c2:#e4dd59">El trabajo compositivo de los <b>músicos</b>. Pasaron meses <b>seleccionando</b> los mejores <b>fragmentos</b> de melodía y ritmo <b>para unirlos</b> a mano en su editor de sonido, dándole coherencia, armonía y estructura a las canciones del álbum.</p>
+      </section>
+      <div class="mp-flecha" style="left:932px"><img src="assets/n3/flecha.svg" alt=""></div>
+      <section class="mp-card pr-card pr-card--verde" id="c3" style="left:997px" role="button" tabindex="0">
+        <p class="mp-card__titulo mp-front" style="left:144.5px;color:#68e73a">Grabación</p>
+        <div class="mp-front" style="position:absolute;left:20px;top:118px;width:324px;height:299px;overflow:hidden"><img src="assets/n3/ico-grabacion.png" alt="" style="left:-29.84%;top:-80.37%;width:161.05%;height:246.91%"></div>
+        <p class="mp-back mp-back__titulo" style="left:144.5px;top:30px;color:#68e73a">Grabación</p>
+        <p class="mp-back mp-back__texto pr-texto" style="--c2:#68e73a">Como <b>el modelo</b> no posee la noción del cuerpo humano, <b>generaba melodías</b> con saltos de notas inusuales <b>para ejecutar</b>. El grupo debió ensayar para aprender a <b>tocar</b> y cantar esas líneas con <b>instrumentos reales</b> en el estudio.</p>
+      </section>
+      <div class="pildora-paso" style="left:110px;top:912px;transform-origin:left center;width:auto;--p-bg:rgba(255,61,191,.16);--p-c:#ff3dbf;--p-g:rgba(255,61,191,.45)">
+        <span class="pildora-paso__icono"><img src="assets/n3/icono-pad.svg" alt=""></span>
+        <span class="pildora-paso__texto">REVELA CON LOS BOTONES</span>
+        <span class="pp-puntos"><i style="--k:#d45008"></i><i style="--k:#e4dd59"></i><i style="--k:#68e73a"></i></span>
+      </div>
+    </main>
+    <a class="gif h2-perilla esperar" id="gifPerilla" href="quiz-aviso.html"><img src="assets/gif/como-funciona.gif" alt="Girá la perilla para seguir"></a>
+  </div>
+  <script src="stage.js"></script>
+  <script>
+    // Cada card se revela al tocar su botón (1, 2 o 3) y vuelve a cerrarse con otro toque. La perilla aparece al revelar las tres.
+    const tarjetas = ['c1', 'c2', 'c3'].map((id) => document.getElementById(id));
+    const reveladas = new Set();
+    window.slidesCompletos = () => reveladas.size === tarjetas.length;
+    const gira = (angulo) => `perspective(1100px) rotateY(${angulo}deg)`;
+    const alternar = (t) => {
+      if (t.girando) return;
+      reveladas.add(t);
+      if (reveladas.size === tarjetas.length) document.documentElement.classList.add('perilla-lista');
+      if (!t.animate) { t.classList.toggle('revelada'); return; }
+      t.girando = true;
+      t.animate([{ transform: gira(0) }, { transform: gira(90) }], { duration: 200, easing: 'ease-in' }).onfinish = () => {
+        t.classList.toggle('revelada');
+        t.animate([{ transform: gira(-90) }, { transform: gira(0) }], { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1.1)' }).onfinish = () => { t.girando = false; };
+      };
+    };
+    tarjetas.forEach((t) => {
+      t.addEventListener('click', () => alternar(t));
+      t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') alternar(t); });
+    });
+    document.addEventListener('keydown', (e) => { if (/^[1-3]$/.test(e.key)) alternar(tarjetas[Number(e.key) - 1]); });
+  </script>  <script src="consola.js"></script>
+</body>
+</html>

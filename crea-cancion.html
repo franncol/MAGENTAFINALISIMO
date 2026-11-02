@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="transicion.js"></script>
+  <title>Creá tu canción | Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;700&family=JetBrains+Mono:wght@400&family=Orbitron:wght@400;700&family=Russo+One&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="cancion.css">
+  <link rel="stylesheet" href="transicion.css">
+</head>
+<body data-sig="cierre-2.html">
+  <div class="stage" id="stage">
+    <img class="glich" src="assets/n1hd/fondo.png" alt="">
+    <main class="diseno diseno--hd">
+      <div class="cc-fases">
+
+        <!-- 2 · Tocá las notas en pantalla -->
+        <section class="cc-fase on" id="f2">
+          <div class="cc-panel" style="left:235px;top:246px;width:1416px;height:781px"></div>
+          <div class="cc-num" style="left:134px;top:113px"><span style="left:0">2</span></div>
+          <h1 class="cc-titulo" style="left:233px;top:113px">Toca las notas en pantalla</h1>
+          <p class="cc-sub" style="left:235px;top:176px">Vas a tocar las primeras notas con tus manos. El resto lo completa la IA.</p>
+          <a class="cc-cambiar" id="cambiar" href="elegi-cancion.html" style="left:1352px;top:281px">
+            <span class="ico"><img src="assets/equipo/tut-perilla.png" alt=""></span>
+            <p>Cambiar canción</p>
+          </a>
+          <div class="cc-cancion" style="left:303px;top:270px"><b data-titulo></b><span data-artista></span></div>
+          <div class="cc-roll-bloque" style="left:334px;top:340px">
+            <div class="cc-leyenda"><i class="vos"></i>Vos<i class="ia"></i>Piano Genie (IA)</div>
+            <p class="cc-cuenta" id="cuenta2">Tus notas: 0 / 4</p>
+            <div class="cc-roll" id="roll2"></div>
+          </div>
+          <p class="cc-ayuda" style="left:450px;top:690px">Tocá <b>4 veces</b> los botones de colores del pad, con el ritmo que quieras. Marcás el ritmo y la IA elige la nota.</p>
+          <div class="cc-pads" id="pads" style="left:371px;top:725px">
+            <div class="cc-pad cc-pad--1" data-pad="1"><small>1</small><strong>Magenta</strong></div>
+            <div class="cc-pad cc-pad--2" data-pad="2"><small>2</small><strong>Cian</strong></div>
+            <div class="cc-pad cc-pad--3" data-pad="3"><small>3</small><strong>Amarillo</strong></div>
+            <div class="cc-pad cc-pad--4" data-pad="4"><small>4</small><strong>Verde</strong></div>
+          </div>
+        </section>
+
+        <!-- 3 · Ahora sigue AI DUET (carga) -->
+        <section class="cc-fase" id="f3">
+          <div class="cc-panel" style="left:182px;top:250px;width:1486px;height:781px"></div>
+          <div class="cc-num" style="left:81px;top:115px"><span>3</span></div>
+          <h1 class="cc-titulo" style="left:182px;top:115px">Ahora sigue AI DUET</h1>
+          <p class="cc-sub" style="left:182px;top:178px">Vas a tocar las primeras notas con tus manos. El resto lo completa la IA.</p>
+          <div class="cc-cancion" style="left:260px;top:279px"><b data-titulo></b><span data-artista></span></div>
+          <div class="cc-roll-bloque" style="left:303px;top:330px">
+            <div class="cc-leyenda"><i class="vos"></i>Vos<i class="ia"></i>Piano Genie (IA)</div>
+            <p class="cc-cuenta" id="cuenta3" style="right:0">Notas generadas: 0 / 25</p>
+            <div class="cc-roll" id="roll3"></div>
+          </div>
+          <div class="cc-caja" style="left:303px;top:696px;width:1223px;height:306px"></div>
+          <p class="cc-estado" id="estado" style="left:356px;top:768px">La IA está terminando tu canción…</p>
+          <p class="cc-estado-sub" style="left:354px;top:837px">Escuchó tus 4 notas y sigue la melodía desde donde la dejaste.</p>
+          <div class="cc-barra" style="left:353px;top:878px"><i id="barra"></i></div>
+        </section>
+
+        <!-- 4 · ¡Tu canción está lista! -->
+        <section class="cc-fase" id="f4">
+          <div class="cc-panel" style="left:217px;top:202px;width:1486px;height:781px"></div>
+          <p class="cc-etq" style="left:217px;top:50px">LISTO</p>
+          <h1 class="cc-listo" style="left:217px;top:74px">¡Tu canción está lista!</h1>
+          <p class="cc-listo-sub" style="left:217px;top:136px"><span data-titulo></span> - <span data-artista></span></p>
+          <div class="cc-roll-bloque" style="left:348px;top:243px">
+            <p class="cc-cuenta" id="cuenta4" style="right:0">Notas generadas: 25 / 25</p>
+            <div class="cc-roll" id="roll4"></div>
+          </div>
+          <div class="cc-caja" style="left:348px;top:636px;width:1223px;height:306px"></div>
+          <div class="cc-resumen" style="left:389px;top:735px">
+            <p class="a">Así quedó la canción:</p>
+            <p class="b"><em>4 notas tuyas</em> + <u>25 de la IA</u></p>
+            <p class="c">Magenta: no compone sola, completa lo que una persona empieza.</p>
+          </div>
+          <div class="cc-mascota-escucha" style="left:922px;top:586px"><img src="assets/cancion/mascota-escucha.png" alt="Mascota de Google Magenta escuchando música"></div>
+          <div class="cc-botones" style="left:1222px;top:735px">
+            <a class="cc-boton cc-boton--1" id="repetir" href="#"><img src="assets/cancion/icono-replay.svg" alt=""><p>Escuchar de nuevo</p></a>
+            <a class="cc-boton cc-boton--2" id="otra" href="elegi-cancion.html"><img src="assets/cancion/icono-otra.svg" alt=""><p>Probar otra canción</p></a>
+          </div>
+        </section>
+
+      </div>
+    </main>
+    <a class="gif h2-perilla esperar" id="gifPerilla" href="cierre-2.html"><img src="assets/gif/como-funciona.gif" alt="Girá la perilla para seguir"></a>
+  </div>
+  <script src="stage.js"></script>
+  <script src="canciones.js"></script>
+  <script src="cancion.js"></script>
+  <script src="consola.js"></script>
+</body>
+</html>

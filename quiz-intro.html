@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="transicion.js"></script>
+  <title>Quiz | Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&family=Roboto+Condensed:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="n1-hd.css">
+  <link rel="stylesheet" href="quiz-hd.css">
+  <link rel="stylesheet" href="transicion.css">
+</head>
+<body data-sig="quiz.html">
+  <div class="stage" id="stage">
+    <img class="glich" src="assets/n1hd/fondo.png" alt="">
+    <main class="diseno diseno--hd">
+      <div class="qi-marco">
+        <div class="qi-etq">QUIZ - 5 PREGUNTAS</div>
+        <h1 class="qi-titulo">PONÉ A PRUEBA TUS CONOCIMIENTOS</h1>
+        <p class="qi-bajada">Cinco preguntas sobre cómo la IA crea música, qué es el MIDI y cómo genera melodías.</p>
+
+        <section class="qi-caja">
+          <p class="qi-caja__t">CÓMO SE RESPONDE</p>
+          <img class="qi-pads" src="assets/quiz/intro-pads.svg" alt="">
+          <p class="qi-caja__ayuda">Botones 1 a 4: elegir una respuesta  ·  Cualquier botón: seguir</p>
+        </section>
+
+        <img class="qi-logo" src="assets/recorrido/logo.png" alt="Logo Google Magenta">
+      </div>
+
+      <a class="qh-pildora qi-pie" href="quiz.html">
+        <span class="qh-pildora__icono"><img src="assets/quiz/icono-pad.svg" alt=""></span>
+        <span class="qh-pildora__texto">TOCA CUALQUIER BOTÓN</span>
+      </a>
+    </main>
+  </div>
+  <script src="stage.js"></script>
+  <script>
+    // Cada intento arranca de cero; cualquier botón (teclas 1 a 4) empieza el quiz.
+    sessionStorage.removeItem('quizParcial');
+    document.addEventListener('keydown', (e) => { if (/^[1-4]$/.test(e.key)) irA('quiz.html'); });
+  </script>
+  <script src="consola.js"></script>
+</body>
+</html>
