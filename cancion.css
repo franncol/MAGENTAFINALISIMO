@@ -77,15 +77,15 @@ html, body, .stage { background: #121212; }
 .cc-resumen .c { margin-top: 21px; font: 400 16px/24px 'Chakra Petch', sans-serif; color: #d1afed; }
 .cc-mascota-escucha { width: 267px; height: 378px; mix-blend-mode: hard-light; pointer-events: none; }
 .cc-mascota-escucha img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.cc-botones { width: 282px; height: 131px; }
-.cc-boton { position: absolute; left: 5px; box-sizing: border-box; width: 272px; height: 56px; border: 2px solid rgba(255, 255, 255, .43); border-radius: 999px; cursor: pointer; text-decoration: none; transition: transform .15s ease, filter .15s ease; }
+.cc-botones { width: 349px; height: 131px; }
+.cc-boton { position: absolute; left: 5px; box-sizing: border-box; width: 310px; height: 56px; border: 3px solid var(--bc); border-radius: 999px; background: var(--bg); box-shadow: 0 0 36px var(--bg2); cursor: pointer; text-decoration: none; transition: transform .15s ease, filter .15s ease; }
 .cc-boton:active { transform: scale(.97); }
-.cc-boton p { position: absolute; left: 62px; right: 10px; top: 16px; margin: 0; text-align: center; text-transform: uppercase; color: #fff; white-space: nowrap; }
-.cc-boton img { position: absolute; left: 16px; top: 10px; width: 33.8px; height: 33.8px; }
-.cc-boton--1 { top: 0; background: #4cd3e8; }
-.cc-boton--1 p { font: 700 14px/normal 'Orbitron', sans-serif; color: #06040f; }
-.cc-boton--2 { top: 66px; background: #e4dd59; }
-.cc-boton--2 p { font: 700 13px/normal 'Orbitron', sans-serif; color: #06040f; }
+.cc-boton p { position: absolute; left: 58px; right: 16px; top: 17px; margin: 0; text-align: center; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.cc-boton img { position: absolute; left: 15px; top: 9px; width: 33.8px; height: 33.8px; }
+.cc-boton--1 { top: 0; --bc: #ff3dbf; --bg: rgba(255, 61, 191, .12); --bg2: rgba(255, 61, 191, .52); }
+.cc-boton--1 p { font: 700 13px/normal 'Orbitron', sans-serif; letter-spacing: .52px; color: #f4f0f5; }
+.cc-boton--2 { top: 75px; --bc: #4f7bff; --bg: rgba(79, 123, 255, .12); --bg2: rgba(79, 123, 255, .52); }
+.cc-boton--2 p { font: 700 13px/normal 'Orbitron', sans-serif; letter-spacing: .52px; color: #f4f0f5; }
 
 /* ---------- gif de la perilla (abajo a la derecha): aparece un rato después de que suena la canción ---------- */
 .stage > .h2-perilla { position: absolute; display: block; overflow: hidden; cursor: pointer; width: 128px; height: 119px; left: 1760px; top: 951px; }

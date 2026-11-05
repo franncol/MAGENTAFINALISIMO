@@ -15,25 +15,25 @@
 <body data-sig="magenta-practica-2.html">
   <div class="stage" id="stage">
     <img class="glich" src="assets/n1hd/fondo.png" alt="">
-    <main class="diseno">
+    <main class="diseno diseno--hd">
       <h1 class="mp-titulo">Magenta llevado a la práctica</h1>
       <p class="mp-sub">Chain Tripping (2019) — Nominado al Grammy 2020</p>
       <p class="mp-bajada">Álbum creado con Google Magenta a partir de 80 canciones previas desglosadas en MIDI por instrumento, con la utilización de las siguientes herramientas:</p>
 
-      <section class="mp-card mp-card--violeta" id="c1" style="left:317px" role="button" tabindex="0">
+      <section class="mp-card mp-card--violeta" id="c1" style="left:541px" role="button" tabindex="0">
         <p class="mp-card__titulo mp-front" style="left:109.5px;color:#da7dff">NSynth</p>
         <p class="mp-card__texto mp-front">Síntesis de timbres híbridos (acústico + analógico).</p>
-        <img class="mp-front" src="assets/n3/sonido.svg" alt="" style="left:38px;top:97px;width:288px;height:288px">
+        <div class="mp-front" style="position:absolute;left:16px;top:92px;width:331px;height:297px;overflow:hidden"><img src="assets/n3/p1-nsynth.png" alt="" style="left:-29.88%;top:-74.91%;width:162.18%;height:255.35%"></div>
         <p class="mp-back mp-back__titulo" style="left:109.5px;top:30px;transform:translateX(-50%);color:#da7dff">NSynth</p>
         <div class="mp-back mp-back__texto" style="left:13px;right:12px;top:98px;bottom:55px">
           <p>Utilizando grabaciones aisladas de instrumentos y voces, lo unieron con la IA para que pueda generar nuevos sonidos, combinando características de instrumentos reales con sintetizadores modulares</p>
         </div>
       </section>
-      <section class="mp-card mp-card--cian" id="c2" style="left:755px" role="button" tabindex="0">
+      <section class="mp-card mp-card--cian" id="c2" style="left:1010px" role="button" tabindex="0">
         <p class="mp-card__titulo mp-front" style="left:129px;color:#83f5ff">MusicVAE</p>
         <p class="mp-card__texto mp-front">Composición de melodías y acordes mediante interpolación.</p>
         <div class="mp-front" style="position:absolute;left:13px;top:91px;width:338px;height:317px;overflow:hidden">
-          <img src="assets/n3/musicvae.png" alt="" style="left:-23.48%;top:-60.2%;width:145.62%;height:219.3%">
+          <img src="assets/n3/p1-musicvae.png" alt="" style="left:-23.48%;top:-60.2%;width:145.62%;height:219.3%">
         </div>
         <p class="mp-back mp-back__titulo" style="left:129px;top:30px;transform:translateX(-50%);color:#83f5ff">MusicVAE</p>
         <div class="mp-back mp-back__texto" style="left:18px;right:18px;top:98px;bottom:55px">
@@ -41,7 +41,7 @@
           <p>Usaban distintos riffs presentes en canciones propias, y la IA se encargaba de generar compases intermedios para unirlos.</p>
         </div>
       </section>
-      <div class="pildora-paso" style="left:110px;top:912px;transform-origin:left center;width:auto;--p-bg:rgba(255,61,191,.16);--p-c:#ff3dbf;--p-g:rgba(255,61,191,.45)">
+      <div class="pildora-paso pp-revela" style="--p-bg:rgba(255,61,191,.16);--p-c:#ff3dbf;--p-g:rgba(255,61,191,.45)">
         <span class="pildora-paso__icono"><img src="assets/n3/icono-pad.svg" alt=""></span>
         <span class="pildora-paso__texto">REVELA CON LOS BOTONES</span>
         <span class="pp-puntos"><i style="--k:#da7dff"></i><i style="--k:#26c3d1"></i></span>
@@ -60,6 +60,7 @@
     window.slidesCompletos = () => reveladas.size === tarjetas.length;
     const alternar = (t) => {
       if (t.girando) return;
+      if (window.Efectos) window.Efectos.giro();
       reveladas.add(t);
       if (reveladas.size === tarjetas.length) document.documentElement.classList.add('perilla-lista');
       if (!t.animate) { t.classList.toggle('revelada'); return; }

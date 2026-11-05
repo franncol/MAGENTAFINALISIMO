@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="nucleo2-hd.css">
   <link rel="stylesheet" href="transicion.css">
 </head>
-<body data-sig="progreso-2.html">
+<body data-sig="ai-duet.html">
   <div class="stage" id="stage">
     <img class="glich" src="assets/glich.png" alt="">
     <main class="diseno diseno--hd">
@@ -21,7 +21,7 @@
       <p class="h2-bajada" style="left:357.5px;top:253px;width:1205px;line-height:1.37">Tocá uno de los <span class="h2-rosa">8 botones de colores</span> del Piano Genie y descubrí como la IA transforma tus pulsaciones en notas musicales</p>
 
       <div class="pianito" id="pianito" style="left:369px;top:496px"></div>
-      <a class="gif h2-perilla" href="progreso-2.html" style="left:1760px;top:951px;width:128px;height:119px">
+      <a class="gif h2-perilla" href="ai-duet.html" style="left:1760px;top:951px;width:128px;height:119px">
         <img src="assets/gif/como-funciona.gif" alt="Girá la perilla para seguir" style="left:-25.76%;top:-63.62%;width:138.38%;height:264.73%">
       </a>
     </main>
@@ -45,7 +45,7 @@
       const vol = audio.createGain();
       osc.type = 'triangle';
       osc.frequency.value = 440 * Math.pow(2, (FA3 + semitonos - 69) / 12);
-      vol.gain.setValueAtTime(.3, audio.currentTime);
+      vol.gain.setValueAtTime(.12, audio.currentTime);
       vol.gain.exponentialRampToValueAtTime(.001, audio.currentTime + 1.4);
       osc.connect(vol).connect(audio.destination);
       osc.start();

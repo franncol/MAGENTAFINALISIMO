@@ -64,7 +64,7 @@
         const vol = audio.createGain();
         osc.type = 'triangle';
         osc.frequency.value = NOTAS[i];
-        vol.gain.setValueAtTime(.3, audio.currentTime);
+        vol.gain.setValueAtTime(.12, audio.currentTime);
         vol.gain.exponentialRampToValueAtTime(.001, audio.currentTime + 1.2);
         osc.connect(vol).connect(audio.destination);
         osc.start();

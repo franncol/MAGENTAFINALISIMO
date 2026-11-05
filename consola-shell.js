@@ -1,4 +1,4 @@
-﻿/*
+/*
   CONSOLA (contenedor) — habla con el Arduino por USB y se lo pasa a la pantalla que se está mostrando.
 
   Por qué existe: la conexión USB (Web Serial) se corta cada vez que el navegador cambia de página, y
@@ -207,11 +207,13 @@
   // marimba que camina por la pentatónica con ritmos y silencios variables, acordes suaves y bajo liviano. Cada tanto cambia
   // de tonalidad, así no hay un loop que se note. Vive acá, en el contenedor, así sigue sin cortes al cambiar de pantalla.
   // Se calla al crear las canciones (núcleo 3).
-  const VOLUMEN_FONDO = 0.045;
+  const VOLUMEN_FONDO = 0.032;      // de fondo: se pausa (fundido rápido) mientras la persona interactúa, ver PAUSA_INTERACCION_MS
   const PASO = 60 / 104 / 2;                         // una corchea
   const TONALIDADES = [60, 62, 65, 67, 69];          // Do, Re, Fa, Sol, La (mayores)
   const PENTA = [0, 2, 4, 7, 9];                     // grados de la pentatónica mayor
   const SIGUE = { 0: [5, 7, 0, 5], 5: [0, 7, 0], 7: [0, 0, 5] };   // acorde que sigue: I, IV, V (todos mayores)
+  const PAUSA_INTERACCION_MS = 4500;
+  let pausaHasta = 0, timerPausa = null;
   let audioFondo = null, volFondo = null, ecoFondo = null, quiereMusica = true, timerFondo = null;
   let proximoPaso = 0, nPaso = 0, tonica = 60, raizAcorde = 0, posMelodia = 5, silencios = 0;
   const frec = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
@@ -257,7 +259,8 @@
   function ajustarFondo() {
     if (!audioFondo) return;
     volFondo.gain.cancelScheduledValues(audioFondo.currentTime);
-    volFondo.gain.setTargetAtTime(quiereMusica ? VOLUMEN_FONDO : 0, audioFondo.currentTime, quiereMusica ? 0.8 : 0.25);
+    const callada = performance.now() < pausaHasta;
+    volFondo.gain.setTargetAtTime(quiereMusica && !callada ? VOLUMEN_FONDO : 0, audioFondo.currentTime, callada ? 0.06 : (quiereMusica ? 1.2 : 0.25));
   }
   function arrancarFondo() {
     try {
@@ -281,7 +284,7 @@
   }
   // ---------- musiquita de victoria ----------
   // Suena al completar cada núcleo (progreso, progreso-2) y, más larga, en el cierre final. Va aparte de la música de fondo.
-  const PANTALLAS_VICTORIA = { 'progreso': false, 'progreso-2': false, 'cierre-2': true };
+  const PANTALLAS_VICTORIA = { 'progreso': false, 'progreso-2': false, 'progreso-3': false, 'cierre-2': true };
   function victoria(final) {
     arrancarFondo();
     if (!audioFondo) return;
@@ -309,7 +312,7 @@
     let creando = false, portada = false;
     try {
       const ruta = iframe.contentWindow.location.pathname;
-      creando = /crea-cancion/.test(ruta);
+      creando = /crea-cancion|piano-genie|ai-duet/.test(ruta);      // sin música donde se toca un piano
       portada = /(^|\/)(index(\.html)?)?$/i.test(ruta);
     } catch (e) { /* nada */ }
     quiereMusica = !creando && !portada;      // sin música en la portada (Frecuencia Futura) ni en la creación de la canción (núcleo 3)
@@ -326,6 +329,10 @@
     const d = e.data;
     if (!d || d.fuente !== 'pagina') return;
     if (d.tipo === 'musica') { quiereMusica = !!d.suena; ajustarFondo(); }
+    else if (d.tipo === 'interaccion') {      // la persona toca algo: la música de fondo se pausa y vuelve sola un rato después
+      pausaHasta = performance.now() + PAUSA_INTERACCION_MS; ajustarFondo();
+      clearTimeout(timerPausa); timerPausa = setTimeout(ajustarFondo, PAUSA_INTERACCION_MS + 50);
+    }
     else if (d.tipo === 'hola') mandar({ tipo: 'estado', estado });
     else if (d.tipo === 'leds' && d.modos) {
       for (const l of LEDS) if (l in d.modos) ledDeseado[l] = String(d.modos[l]);

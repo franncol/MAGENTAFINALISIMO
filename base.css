@@ -175,5 +175,10 @@ html, body {
 .pp-puntos { display: inline-flex !important; gap: 12px !important; margin-left: 6px !important; }
 .pp-puntos i { width: 22px !important; height: 22px !important; }
 
+/* Gif de la perilla con `esperar`: no aparece hasta que la pantalla lo habilita (html.perilla-lista: se vieron todas las pestañas / tarjetas).
+   Una vez habilitado entra enseguida (no vuelve a esperar los segundos de la entrada normal). */
+.h2-perilla.esperar { display: none !important; }
+html.perilla-lista .h2-perilla.esperar { display: block !important; animation-delay: .5s !important; }
+
 /* Las pantallas diseñadas a 1440x1024 (.diseno escalado x1.0547) muestran la leyenda al mismo tamaño real que las de 1920x1080 */
 .diseno:not(.diseno--hd) .pildora-tut, .diseno:not(.diseno--hd) .pildora-paso { scale: .948; }

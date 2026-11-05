@@ -102,4 +102,4 @@ html, body, .stage { background: #121212; }
 .diseno--hd .qh-gif[hidden], .diseno--hd .qh-pildora[hidden] { display: none; }
 .diseno--hd .qh-col:not(.resp) .qh-gif { display: none; }
 .diseno--hd .qh-col.resp #pildora { display: none; }
-.diseno--hd .qh-gif { animation: h2-gif-aparece .9s cubic-bezier(.16, 1, .3, 1) 3s backwards; }
+.diseno--hd .qh-gif { animation: h2-gif-aparece .35s cubic-bezier(.16, 1, .3, 1) .1s backwards; }

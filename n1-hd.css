@@ -219,6 +219,11 @@ html, body, .stage { background: #121212; }
 
 .diseno--hd [hidden] { display: none !important; }
 
+/* Puntos de progreso de las tarjetas (MAgenTA): debajo de la card, centrados */
+.diseno--hd .n1h-puntos { position: absolute; left: 908px; top: 836px; width: 104px; height: 20px; display: flex; justify-content: space-between; pointer-events: none; }
+.diseno--hd .n1h-puntos i { width: 20px; height: 20px; border-radius: 50%; background: #7e57c2; opacity: .5; transition: opacity .3s, background-color .3s; }
+.diseno--hd .n1h-puntos i.on { background: #6f51ad; opacity: 1; }
+
 /* ---------- Ajustes ---------- */
 /* Indicador de la tab elegida: la misma flechita en las tres, visible solo en la seleccionada (apunta hacia arriba, a la palabra) */
 .diseno--hd .n1h-tab small { color: #ff3dbf; opacity: 0; transition: opacity .3s; }
@@ -226,7 +231,7 @@ html, body, .stage { background: #121212; }
 
 /* El gif de la perilla aparece después de un rato, para dar tiempo a leer sin molestar */
 .diseno--hd .h2-perilla,
-.tr-play .diseno.diseno--hd > .h2-perilla { animation: h2-gif-aparece .9s cubic-bezier(.16, 1, .3, 1) 6s backwards; }
+.tr-play .diseno.diseno--hd > .h2-perilla { animation: h2-gif-aparece .9s cubic-bezier(.16, 1, .3, 1) 5s backwards; }
 @keyframes h2-gif-aparece { from { opacity: 0; translate: 0 22px; scale: .9; } }
 
 /* Así se alimenta el modelo: las fuentes flotan una tras otra, las líneas se trazan y el logo aparece con rebote */

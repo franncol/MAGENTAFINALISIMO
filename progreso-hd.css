@@ -54,4 +54,6 @@ html, body, .stage { background: #121212; }
 .tr-play .recorrido > .ph-ok { animation: tr-check .6s var(--tr-pop) 700ms backwards; }
 .tr-play .recorrido > .ph-num.ph-ok { animation: tr-check .6s var(--tr-pop) 700ms backwards; }
 
-.diseno--hd .pildora-tut { left: 0; right: 0; top: 858px; margin: 0 auto; }
+.diseno--hd .pildora-tut { left: 0; right: 0; top: 889px; margin: 0 auto; }
+
+.pildora-tut .pt-puerto { font-weight: 900; color: var(--tut-c, #4f7bff); }

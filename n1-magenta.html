@@ -42,6 +42,9 @@
         </section>
       </div>
 
+      <!-- Puntos de progreso (Figma 1437:2171): el activo es el de la tarjeta que se ve -->
+      <div class="n1h-puntos" id="puntos" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+
       <!-- Solo la leyenda, fija y con glow, en las tres tarjetas (sin gif de perilla) -->
       <a class="pildora-tut" id="pildora" href="#" style="left:0;right:0;top:889px;width:fit-content;margin:0 auto;--tut-bg:rgba(255,61,191,.12);--tut-c:#ff3dbf;--tut-g:#ff3dbf">
         <span class="pildora-tut__icono"><img src="assets/icono-perilla.svg" alt=""></span>
@@ -59,6 +62,9 @@
       let i = 0, ocupado = false;
       try { if (sessionStorage.getItem('n1-slide') === 'ultima') i = slides.length - 1; sessionStorage.removeItem('n1-slide'); } catch (e) { /* nada */ }
       slides.forEach((s, k) => { s.hidden = k !== i; });
+      const puntos = [...document.querySelectorAll('#puntos i')];
+      const pintarPuntos = (n) => puntos.forEach((p, k) => p.classList.toggle('on', k === n));
+      pintarPuntos(i);
 
       // Los textos de la tarjeta que entra flotan escalonados (igual que el resto de las pantallas); el título se escribe saliendo del desenfoque.
       function entrar(s, dir) {
@@ -76,6 +82,7 @@
       function ir(n) {
         if (ocupado || n === i || n < 0 || n >= slides.length) return false;
         ocupado = true;
+        pintarPuntos(n);
         const dir = n > i ? 1 : -1, sale = slides[i], entra = slides[n];
         const a = sale.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: `${-160 * dir}px 0` }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
         setTimeout(() => { sale.hidden = true; a.cancel(); entrar(entra, dir); i = n; setTimeout(() => { ocupado = false; }, 450); }, 380);

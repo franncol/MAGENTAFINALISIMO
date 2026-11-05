@@ -64,9 +64,9 @@
     filtro.frequency.exponentialRampToValueAtTime(Math.max(500, f * 2.2), t + largo);
     const g = c.createGain();
     g.gain.setValueAtTime(0, t);
-    g.gain.linearRampToValueAtTime(0.2, t + 0.008);
+    g.gain.linearRampToValueAtTime(0.12, t + 0.008);
     g.gain.setTargetAtTime(0.12, t + 0.03, 0.12);
-    g.gain.setValueAtTime(0.12, t + largo);
+    g.gain.setValueAtTime(0.07, t + largo);
     g.gain.exponentialRampToValueAtTime(0.0001, fin);
     filtro.connect(g); g.connect(c.destination);
     return [-7, 7].map((cents) => {
@@ -180,7 +180,7 @@
   try { window.parent.postMessage({ fuente: 'pagina', tipo: 'musica', suena: false }, '*'); } catch (e) { /* nada */ }
   function iniciarFinal() {
     // la perilla (gif) aparece después de un rato, con la canción ya sonando
-    espera(8000, () => document.documentElement.classList.add('perilla-lista'));
+    espera(7000, () => document.documentElement.classList.add('perilla-lista'));
     armarRoll(rolls[4]);
     notas.forEach((n, k) => { n.el = ponerNota(rolls[4], n, k < 4 ? 'vos' : 'ia', true); });
     espera(250, reproducir);
@@ -220,10 +220,12 @@
     if (fase === 2) presionar(n - 1);
     else if (fase === 4) { if (n === 2) reproducir(); else if (n === 3) otraCancion(); }      // cian: escuchar de nuevo · amarillo: elegir otra canción
   });
-  // La perilla (consola.js): en la fase 2 vuelve a elegir canción; con la canción lista, sigue al cierre.
+  // Con la canción lista, un clic del mouse en cualquier lugar (fuera de los botones) también sigue al progreso.
+  document.addEventListener('click', (e) => { if (fase === 4 && !e.target.closest('a')) irA('progreso-3.html'); });
+  // La perilla (consola.js): en la fase 2 vuelve a elegir canción; con la canción lista, sigue al progreso (girar o apretar).
   window.creacionPerilla = (dir) => {
     if (fase === 2 && dir <= 0) irA('elegi-cancion.html');
-    else if (fase === 4) { if (dir >= 0) irA('cierre-2.html'); else otraCancion(); }
+    else if (fase === 4) { if (dir >= 0) irA('progreso-3.html'); else otraCancion(); }
   };
   window.addEventListener('pagehide', () => {
     cancelAnimationFrame(rafPlay); timers.forEach(clearTimeout);

@@ -84,7 +84,76 @@
   <script>
     // Al principio no hay ninguna pista elegida ni tarjeta; al tocar una pista aparece su información.
     const DATOS = {"midi":{"tipo":"midi","año":"2019","tag":"Notas · MIDI · batería","nombre":"Groove MIDI","desc":"Bateristas tocando en una batería electrónica. Con esto se entrenó GrooVAE, el motor de Groove y Drumify en Magenta Studio.","grande":"≈ medio día","chico":"13,6 horas · 10 bateristas · 1.150 archivos MIDI"},"maestro":{"tipo":"midi","año":"2018","tag":"Notas · MIDI · piano","nombre":"MAESTRO","desc":"Interpretaciones del concurso Piano-e-Competition grabadas con sus notas exactas. Es la base de los modelos de piano de Magenta, como Wave2Midi2Wave.","grande":"≈ 7 días","chico":"172,3 horas de pianistas reales (versión 1)"},"nsynth":{"tipo":"audio","año":"2017","tag":"Sonido · audio","nombre":"NSynth","desc":"El sintetizador neuronal aprendió el timbre de más de mil instrumentos a partir de notas sueltas de cuatro segundos cada una.","grande":"≈ 14 días","chico":"~340 horas · 305.979 notas de 1.006 instrumentos"},"rt":{"tipo":"audio","año":"2025","tag":"Sonido · audio","nombre":"Magenta RT","desc":"El modelo de música en vivo, de 800 millones de parámetros. Ya no escucha notas sueltas ni un solo instrumento: escucha canciones completas.","grande":"≈ 21 años","chico":"~190.000 horas de música mayormente instrumental"}};
-    const filas = document.querySelectorAll('.gr-fila');
+    // Reproducción de cada pista (Web Audio), como un play: al elegirla suena una melodía suave que sigue la forma de SU onda
+    // (cresta = nota aguda y más fuerte, valle = nota grave y más suave), sobre una escala pentatónica, con glissando, filtro y eco.
+    // Suena una sola vez (sin loop); el cursor recorre el clip una vez. Al elegir otra pista, vuelve a sonar la nueva.
+    const CONTORNO = {"midi": [0.62, 0.3, 0.0, 0.1, 0.4, 0.53, 0.56, 0.66, 0.81, 0.75, 0.41, 0.12, 0.12, 0.15, 0.09, 0.3, 0.82, 1.0, 0.79, 0.56, 0.5, 0.44, 0.33, 0.27], "maestro": [0.32, 0.68, 0.36, 0.61, 0.38, 0.56, 0.51, 0.48, 0.77, 0.23, 0.93, 0.03, 1.0, 0.0, 0.93, 0.17, 0.81, 0.23, 0.77, 0.26, 0.78, 0.3, 0.69, 0.43], "nsynth": [0.26, 0.53, 0.77, 0.09, 0.55, 0.86, 0.0, 0.53, 0.86, 0.14, 0.38, 0.8, 0.3, 0.3, 0.83, 0.29, 0.2, 1.0, 0.19, 0.17, 0.98, 0.29, 0.23, 0.77], "rt": [0.31, 0.31, 0.74, 0.82, 0.11, 0.19, 0.14, 0.5, 0.43, 0.34, 0.17, 0.17, 0.09, 0.86, 0.0, 1.0, 0.22, 0.5, 0.25, 0.92, 0.07, 0.42, 0.13, 0.42]};
+    const ESCALA = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21];      // pentatónica mayor, casi dos octavas
+    const RAIZ = { midi: 55, maestro: 57, nsynth: 60, rt: 62 };      // nota MIDI de partida de cada pista
+    const TIMBRE = { midi: 'triangle', maestro: 'triangle', nsynth: 'sine', rt: 'sine' };
+    const VUELTA = 4;          // segundos que tarda el cursor en recorrer el clip
+    let ctx = null, voz = null, timer = 0, raf = 0, filaSuena = null;
+    function parar() {
+      clearInterval(timer); cancelAnimationFrame(raf);
+      if (filaSuena) { const c = filaSuena.querySelector('.gr-cursor'); if (c) c.style.left = ''; filaSuena = null; }
+      if (!voz) return;
+      const v = voz; voz = null;
+      try {
+        const t = ctx.currentTime;
+        v.salida.gain.cancelScheduledValues(t); v.salida.gain.setValueAtTime(v.salida.gain.value, t); v.salida.gain.linearRampToValueAtTime(0.0001, t + 0.25);
+        v.osc.forEach((o) => o.stop(t + 0.3));
+        setTimeout(() => { try { v.salida.disconnect(); } catch (e) { /* nada */ } }, 800);
+      } catch (e) { /* ya parado */ }
+    }
+    function sonar(fila) {
+      parar();
+      try {
+        ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        const id = fila.dataset.id, cont = CONTORNO[id], paso = VUELTA / cont.length, t0 = ctx.currentTime + 0.03;
+        const salida = ctx.createGain(); salida.gain.setValueAtTime(0.0001, t0); salida.gain.linearRampToValueAtTime(0.07, t0 + 0.4); salida.connect(ctx.destination);
+        const env = ctx.createGain(); env.gain.value = 0.5;                      // la amplitud sigue la onda
+        const filtro = ctx.createBiquadFilter(); filtro.type = 'lowpass'; filtro.frequency.value = 1300; filtro.Q.value = 0.4;
+        const eco = ctx.createDelay(1); eco.delayTime.value = 0.26;
+        const retorno = ctx.createGain(); retorno.gain.value = 0.3;
+        const humedo = ctx.createGain(); humedo.gain.value = 0.28;
+        env.connect(filtro); filtro.connect(salida);
+        filtro.connect(eco); eco.connect(retorno); retorno.connect(eco); eco.connect(humedo); humedo.connect(salida);
+        const o1 = ctx.createOscillator(); o1.type = TIMBRE[id];
+        const o2 = ctx.createOscillator(); o2.type = 'sine';                       // refuerzo grave, redondea el sonido
+        const g2 = ctx.createGain(); g2.gain.value = 0.45;
+        const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 4.6; lg.gain.value = 2.2;       // vibrato muy leve
+        lfo.connect(lg); lg.connect(o1.frequency);
+        o1.connect(env); o2.connect(g2); g2.connect(env);
+        [o1, o2, lfo].forEach((o) => o.start(t0));
+        voz = { osc: [o1, o2, lfo], salida };
+        let n = 0;
+        const programar = () => {
+          while (n < cont.length && t0 + n * paso < ctx.currentTime + 1.2) {
+            const v = cont[n], tt = t0 + n * paso;
+            const f = 440 * Math.pow(2, (RAIZ[id] + ESCALA[Math.round(v * (ESCALA.length - 1))] - 69) / 12);
+            o1.frequency.setTargetAtTime(f, tt, 0.07); o2.frequency.setTargetAtTime(f / 2, tt, 0.07);
+            env.gain.setTargetAtTime(0.35 + 0.65 * v, tt, 0.09);
+            n++;
+          }
+        };
+        // suena UNA vez: al terminar la onda se apaga con un fundido suave
+        const fin = t0 + VUELTA;
+        salida.gain.setValueAtTime(0.07, fin - 0.01); salida.gain.linearRampToValueAtTime(0.0001, fin + 0.6);
+        [o1, o2, lfo].forEach((o) => o.stop(fin + 0.7));
+        programar(); timer = setInterval(programar, 200);
+        // el cursor recorre el clip, sincronizado con el reloj del audio
+        filaSuena = fila;
+        const cursor = fila.querySelector('.gr-cursor'), ancho = fila.querySelector('.gr-onda').offsetWidth;
+        const mover = () => {
+          const p = Math.max(0, ctx.currentTime - t0) / VUELTA;
+          if (p >= 1) { cursor.style.left = ''; filaSuena = null; return; }      // llegó al final: el cursor vuelve al inicio y no se repite
+          cursor.style.left = (p * ancho) + 'px';
+          raf = requestAnimationFrame(mover);
+        };
+        raf = requestAnimationFrame(mover);
+      } catch (e) { /* sin audio */ }
+    }    window.addEventListener('pagehide', parar);    const filas = document.querySelectorAll('.gr-fila');
     const tarjeta = document.getElementById('tarjeta');
     const poner = (id, txt) => { document.getElementById(id).textContent = txt; };
     // La perilla (gif) no aparece hasta haber visto las 4 pistas.
@@ -120,8 +189,9 @@
     } catch (e) { /* nada */ }
     elegir(filas[inicial]);
     filas.forEach((f) => {
-      f.addEventListener('click', () => elegir(f));
-      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') elegir(f); });
+      // al elegir una pista (clic, teclado o deslizante, que dispara el clic) suena; al abrir la pantalla no
+      f.addEventListener('click', () => { elegir(f); sonar(f); });
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { elegir(f); sonar(f); } });
     });
   </script>
   <script src="consola.js"></script>

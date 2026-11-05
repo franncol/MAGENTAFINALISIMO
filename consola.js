@@ -46,7 +46,7 @@
   //  tipo:  inicio | cable | cableFuera | perillaPoco | deslizantePoco | botones4 | perilla | grafico | tabs | pads | piano | practica1 | quiz | nada
   //  leds:  qué LEDs invitan a actuar (T = titila, 1 = fijo)
   const REGLAS = {
-    'index':                { tipo: 'inicio', leds: { PIANO: 'T' } },
+    'index':                { tipo: 'inicio', leds: { PIANO: '1', PERILLA: '1', SLIDER: '1', JACK: '1' } },      // portada: todos los LEDs prendidos
     'bienvenido':           { tipo: 'nada' },                                           // pasa sola (ver bienvenido.html)
     'equipo-jacks':         { tipo: 'cable', leds: { JACK: 'T' } },
     'equipo-perilla':       { tipo: 'perillaPoco', atras: 'equipo-jacks.html', leds: { PERILLA: 'T' } },
@@ -60,30 +60,32 @@
     'canales':              { tipo: 'tabs' },       // una sola pantalla con 3 paneles (canales.html)
     'motor':                { tipo: 'perilla', atras: 'canales.html#ultima', leds: { PERILLA: 'T' } },
     'grafico':              { tipo: 'grafico', atras: 'motor.html', leds: { SLIDER: 'T', PERILLA: 'T' } },
-    'progreso':             { tipo: 'cable', atras: 'grafico.html', leds: { JACK: 'T', PERILLA: 'T' } },
+    'progreso':             { tipo: 'cable', atras: 'grafico.html', leds: { JACK: 'T' } },      // cambio de cable: solo el LED del jack
 
     // Núcleo 2: el deslizante cambia de tab; la perilla pasa de grupo de tabs cuando se vieron todas
     'como-interactua':      { tipo: 'perilla', atras: 'progreso.html', leds: { PERILLA: 'T' } },     // "Girá la perilla y explorá esta sección"
     'interactua':           { tipo: 'tabs' },       // una sola pantalla con 3 paneles (interactua.html)
     'apps':                 { tipo: 'tabs' },       // una sola pantalla con 4 paneles (apps.html)
-    'genie-info':           { tipo: 'perilla', atras: 'apps.html#ultima', leds: { PERILLA: 'T' } },
-    'ai-duet':              { tipo: 'perilla', atras: 'genie-info.html', leds: { PERILLA: 'T' } },
-    'ahora-te-toca':        { tipo: 'perilla', atras: 'ai-duet.html', leds: { PERILLA: 'T' } },
-    'piano-genie':          { tipo: 'piano', sig: 'progreso-2.html', atras: 'ahora-te-toca.html', leds: { PIANO: 'T', PERILLA: 'T' } },                    // solo avanza girando la perilla
-    'progreso-2':           { tipo: 'cable', atras: 'piano-genie.html', leds: { JACK: 'T' } },
+    // Orden: ¡Descubrí la IA en acción! → Piano Genie → ¡Tu música empieza acá! → AI Duet → cable
+    'ahora-te-toca':        { tipo: 'perilla', atras: 'apps.html#ultima', leds: { PERILLA: 'T' } },
+    'genie-info':           { tipo: 'perilla', atras: 'ahora-te-toca.html', leds: { PERILLA: 'T' } },
+    'piano-genie':          { tipo: 'piano', sig: 'ai-duet.html', atras: 'genie-info.html', leds: { PIANO: 'T', PERILLA: 'T' } },                    // solo avanza girando la perilla
+    'ai-duet':              { tipo: 'perilla', atras: 'piano-genie.html', leds: { PERILLA: 'T' } },
+    'progreso-2':           { tipo: 'cable', atras: 'ai-duet.html', leds: { JACK: 'T' } },
 
     // Núcleo 3
     // Núcleo 3: todo con los pads
-    'ponete-a-prueba':      { tipo: 'pads', atras: 'progreso-2.html', leds: { PIANO: 'T' } },
+    'ponete-a-prueba':      { tipo: 'pads', atras: 'progreso-2.html', leds: { PERILLA: 'T' } },
     'magenta-practica-1':   { tipo: 'practica1', atras: 'ponete-a-prueba.html', leds: { PIANO: 'T' } },
     'magenta-practica-2':   { tipo: 'practica1', atras: 'magenta-practica-1.html', leds: { PIANO: 'T' } },
-    'quiz-aviso':           { tipo: 'pads', atras: 'magenta-practica-2.html', leds: { PIANO: 'T' } },
+    'quiz-aviso':           { tipo: 'cualquierBoton', sig: 'quiz-intro.html', atras: 'magenta-practica-2.html', leds: { PIANO: 'T' } },      // cualquier botón avanza
     'quiz-intro':           { tipo: 'cualquierBoton', sig: 'quiz.html', atras: 'quiz-aviso.html', leds: { PIANO: 'T' } },   // aquí avanza cualquier botón (no la perilla)
     'quiz':                 { tipo: 'quiz', atras: 'quiz-intro.html', leds: { PIANO: 'T' } },   // pads 1-4 eligen; después cualquier pad sigue
     'cierre-1':             { tipo: 'pads', atras: 'quiz-intro.html', leds: { PIANO: 'T' } },   // cualquier botón sigue
     'crea-tu-musica':       { tipo: 'perilla', atras: 'cierre-1.html', leds: { PERILLA: 'T' } },                                           // pasa sola (ver cierre-1.html)
     'elegi-cancion':        { tipo: 'cancion', atras: 'crea-tu-musica.html', leds: { PIANO: 'T' } },   // botones 1-3 eligen la canción
     'crea-cancion':         { tipo: 'creacion', atras: 'elegi-cancion.html', leds: { PIANO: 'T' } },   // pads 1-4 (ver cancion.js)
+    'progreso-3':           { tipo: 'perilla', sig: 'cierre-2.html', atras: 'crea-cancion.html', leds: { PERILLA: 'T' } },      // girar o apretar la perilla sigue al cierre
     'cierre-2':             { tipo: 'cableFuera', leds: { JACK: 'T' } },
   };
 
@@ -91,7 +93,7 @@
   const GRUPOS = [
     { archivo: 'canales', paginas: ['canales-midi', 'canales-audio', 'canales-texto'], siguiente: 'motor.html', atras: 'modelo.html' },
     { archivo: 'interactua', paginas: ['interactua-tocar', 'interactua-transformar', 'interactua-generar'], siguiente: 'apps.html', atras: 'como-interactua.html' },
-    { archivo: 'apps', paginas: ['apps-continue', 'apps-generate', 'apps-interpolacion', 'apps-temperatura'], siguiente: 'genie-info.html', atras: 'interactua.html#ultima' },
+    { archivo: 'apps', paginas: ['apps-continue', 'apps-generate', 'apps-interpolacion', 'apps-temperatura'], siguiente: 'ahora-te-toca.html', atras: 'interactua.html#ultima' },
   ];
   // ===================== BASE =====================
   const archivo = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '') || 'index';
@@ -118,7 +120,29 @@
     if (v == null || Number.isNaN(v)) return url;
     return url.split('#')[0] + '#' + g.paginas[zonaDeslizante(v, g.paginas.length, null)];
   }
-  const leds = (modos) => enviar({ tipo: 'leds', modos: Object.assign({ JACK: '0', PERILLA: '0', SLIDER: '0', PIANO: '0' }, modos) });
+  // LEDs: el de la perilla solo se prende cuando se puede usar, o sea cuando el gif de la perilla está a la vista
+  // (en las pantallas que no tienen gif manda la regla de la pantalla). Se revisa seguido porque el gif aparece con retraso.
+  let ledsBase = {}, ledsEnviados = '';
+  const perillaALaVista = () => {
+    const g = document.querySelector('.h2-perilla, .qh-gif');
+    if (!g) return null;
+    const cs = getComputedStyle(g);
+    return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.5;
+  };
+  function emitirLeds() {
+    const m = Object.assign({ JACK: '0', PERILLA: '0', SLIDER: '0', PIANO: '0' }, ledsBase);
+    const v = perillaALaVista();
+    if (v === true) m.PERILLA = 'T'; else if (v === false) m.PERILLA = '0';
+    const clave = JSON.stringify(m);
+    if (clave === ledsEnviados) return;
+    ledsEnviados = clave;
+    enviar({ tipo: 'leds', modos: m });
+  }
+  const leds = (modos) => { ledsBase = modos || {}; ledsEnviados = ''; emitirLeds(); };
+  let ticLeds = 0;
+  setInterval(() => { if (++ticLeds % 12 === 0) ledsEnviados = ''; emitirLeds(); }, 250);      // cada ~3 s se reenvían igual (por si el contenedor perdió el estado)
+  // Pantallas con slides / tabs: hasta haber explorado todas no se puede pasar con la perilla (el gif aparece recién entonces).
+  const bloqueada = () => !!document.querySelector('.h2-perilla.esperar') && !document.documentElement.classList.contains('perilla-lista');
 
   // Destino de la píldora ("avanzar") de esta pantalla.
   const destino = () => {
@@ -130,6 +154,37 @@
   // Teclas y toques simulados: las pantallas ya entienden el teclado y los toques.
   const tecla = (k) => document.dispatchEvent(new KeyboardEvent('keydown', { key: String(k), bubbles: true }));
   const tocar = (el) => { if (el) el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); };
+
+  // ---------- sonidos de respuesta (suaves, tipo interfaz) ----------
+  // Dar vuelta una card, elegir una opción, acertar / fallar: un toque corto que confirma la acción. Volumen bajo y parejo.
+  let efCtx = null;
+  const ef = () => { try { efCtx = efCtx || new (window.AudioContext || window.webkitAudioContext)(); if (efCtx.state === 'suspended') efCtx.resume(); return efCtx; } catch (e) { return null; } };
+  function nota(c, t, f, dur, vol, tipo, f2) {
+    const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter();
+    o.type = tipo || 'sine'; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.8);
+    lp.type = 'lowpass'; lp.frequency.value = 2600;
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(lp); lp.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+  }
+  window.Efectos = {
+    elegir() { const c = ef(); if (!c) return; const t = c.currentTime + 0.005; nota(c, t, 660, 0.16, 0.07); nota(c, t, 990, 0.12, 0.025); },
+    pestana() { const c = ef(); if (!c) return; const t = c.currentTime + 0.005; nota(c, t, 587, 0.12, 0.07, 'triangle'); nota(c, t + 0.06, 880, 0.14, 0.05); },
+    giro() {      // soplido filtrado que sube + dos notitas: la card se da vuelta
+      const c = ef(); if (!c) return; const t = c.currentTime + 0.005;
+      const n = Math.floor(c.sampleRate * 0.28), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n);
+      const s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = b; bp.type = 'bandpass'; bp.Q.value = 0.9; bp.frequency.setValueAtTime(500, t); bp.frequency.exponentialRampToValueAtTime(2400, t + 0.26);
+      g.gain.value = 0.05; s.connect(bp); bp.connect(g); g.connect(c.destination); s.start(t);
+      nota(c, t + 0.1, 523, 0.2, 0.06); nota(c, t + 0.19, 784, 0.28, 0.06);
+    },
+    acierto() { const c = ef(); if (!c) return; const t = c.currentTime + 0.005; [523, 659, 784].forEach((f, i) => nota(c, t + i * 0.09, f, 0.3, 0.07)); },
+    error() { const c = ef(); if (!c) return; const t = c.currentTime + 0.005; nota(c, t, 330, 0.28, 0.06, 'triangle'); nota(c, t + 0.12, 262, 0.4, 0.06, 'triangle'); },
+  };
+  // La perilla (gif) sube un poco para quedar a la altura de los puntos de progreso.
+  { const e = document.createElement('style'); e.textContent = '.h2-perilla{margin-top:-14px !important}.h2-perilla,.qh-gif{pointer-events:auto !important;cursor:pointer}'; document.head.appendChild(e); }
+  // Cards de "Elegí tu canción" (clic o botón de la consola, que dispara el clic) y pestañas.
+  document.addEventListener('click', (e) => { if (e.target.closest && e.target.closest('.ec-card')) window.Efectos.elegir(); }, true);
 
   // Los navegadores no dejan sonar audio sin un gesto del usuario; el clic en "Conectar Arduino" cuenta,
   // pero nos aseguramos de que cualquier contexto de audio de la página quede activo.
@@ -155,6 +210,32 @@
     return giros;
   }
 
+  // ===================== INDICADOR DE PROGRESO DEL RECORRIDO =====================
+  // Puntitos abajo, centrados: uno por pantalla del recorrido de cada núcleo (empiezan después de la intro; el tutorial no lleva). Los ya recorridos quedan llenos, el actual brilla.
+  // El quiz no lleva (ya tiene su propia barra de progreso) y las pantallas de portada / cierre final tampoco.
+  const RECORRIDOS = [
+    ['modelo', 'canales', 'motor', 'grafico', 'progreso'],            // núcleo 1: desde "Así se alimenta el modelo" (MAgenTA lleva sus propios puntos de tarjeta)
+    ['interactua', 'apps', 'ahora-te-toca', 'genie-info', 'piano-genie', 'ai-duet', 'progreso-2'],            // núcleo 2: desde la pantalla que sigue a "¿Cómo interactúa?"
+    ['magenta-practica-1', 'magenta-practica-2', 'quiz-aviso', 'quiz-intro', 'cierre-1', 'crea-tu-musica', 'elegi-cancion', 'crea-cancion'],            // núcleo 3: desde la que sigue a "Ponete a prueba"
+  ];
+  (() => {
+    const recorrido = RECORRIDOS.find((r) => r.includes(archivo));
+    const stage = document.querySelector('.stage');
+    if (!recorrido || !stage) return;
+    const estilo = document.createElement('style');
+    estilo.textContent = '.rec-puntos{position:absolute;left:60px;top:1002px;display:flex;gap:18px;pointer-events:none;z-index:5}'
+      + '.rec-puntos i{width:16px;height:16px;border-radius:50%;background:#7e57c2;opacity:.35}'
+      + '.rec-puntos i.hecho{background:#6f51ad;opacity:.85}'
+      + '.rec-puntos i.ahora{background:#a98bff;opacity:1;box-shadow:0 0 10px #a98bff}';
+    document.head.appendChild(estilo);
+    const aqui = recorrido.indexOf(archivo);
+    const caja = document.createElement('div');
+    caja.className = 'rec-puntos';
+    caja.setAttribute('aria-hidden', 'true');
+    caja.innerHTML = recorrido.map((_, k) => `<i class="${k < aqui ? 'hecho' : k === aqui ? 'ahora' : ''}"></i>`).join('');
+    stage.appendChild(caja);
+  })();
+
   // ===================== TABS DEL NÚCLEO 2 =====================
   const CLAVE_VISTAS = 'magenta-visitadas';
   const leerVistas = () => { try { return JSON.parse(sessionStorage.getItem(CLAVE_VISTAS)) || []; } catch (e) { return []; } };
@@ -168,11 +249,7 @@
     try { const g = parseFloat(sessionStorage.getItem('magenta-fader')); if (!Number.isNaN(g)) tabInicial = zonaDeslizante(g, grupo.paginas.length, null); } catch (e) { /* nada */ }
     pagina = grupo.paginas[tabInicial];
   }
-  if (grupo) {
-    const v = new Set(leerVistas());
-    v.add(pagina);
-    try { sessionStorage.setItem(CLAVE_VISTAS, JSON.stringify([...v])); } catch (e) { /* nada */ }
-  }
+  // La pestaña de arranque NO se cuenta como vista hasta confirmar dónde está el slider (ver confirmarInicial).
   const gruposCompleto = () => grupo && grupo.paginas.every((p) => leerPasadas().includes(p));      // se pasó por todas las pestañas en esta visita
   // Pantallas con slider (pestañas de núcleo 1 y 2): el gif de la perilla no aparece hasta haber pasado por TODAS las
   // pestañas en esta visita (no depende del tiempo). Cada vez que se entra al grupo se empieza de cero.
@@ -180,7 +257,18 @@
   const leerPasadas = () => { try { return JSON.parse(sessionStorage.getItem(CLAVE_PASADAS)) || []; } catch (e) { return []; } };
   const guardarPasadas = (lista) => { try { sessionStorage.setItem(CLAVE_PASADAS, JSON.stringify(lista)); } catch (e) { /* nada */ } };
   const marcarPasada = (p) => { if (grupo && grupo.paginas.includes(p)) guardarPasadas([...new Set([...leerPasadas().filter((x) => grupo.paginas.includes(x)), p])]); };
-  if (!grupo) guardarPasadas([]); else marcarPasada(pagina);
+  if (!grupo) guardarPasadas([]);
+  let inicialConfirmado = false;
+  function confirmarInicial() {
+    if (inicialConfirmado || !grupo) return;
+    inicialConfirmado = true;
+    const v = new Set(leerVistas()); v.add(pagina);
+    try { sessionStorage.setItem(CLAVE_VISTAS, JSON.stringify([...v])); } catch (e) { /* nada */ }
+    marcarPasada(pagina); revisarPerilla();
+  }
+  if (grupo) setTimeout(confirmarInicial, 1500);      // sin Arduino: la pestaña que se ve es la que cuenta
+  // Sin transiciones mientras se acomoda la pestaña de arranque (si no, se ve primero la de arriba y después se mueve).
+  { const e = document.createElement('style'); e.textContent = '.tabs-inicio .h2-tab,.tabs-inicio .n1h-tab,.tabs-inicio .n1h-tab *,.tabs-inicio .h2-pulgar,.tabs-inicio .h2-card,.tabs-inicio .h2-card *{transition:none !important}'; document.head.appendChild(e); }
   const revisarPerilla = () => { if (grupo && grupo.paginas.every((p) => leerPasadas().includes(p))) document.documentElement.classList.add('perilla-lista'); };
   revisarPerilla();
   if (pagina === 'index') { try { sessionStorage.removeItem(CLAVE_VISTAS); sessionStorage.removeItem('quizParcial'); sessionStorage.removeItem('quizResultados'); } catch (e) { /* nada */ } }
@@ -233,17 +321,36 @@
     const main = document.querySelector('main.diseno');
     const actuales = [...main.children].filter((e) => e.matches(FIJO)), nuevos = fijosDe(id);
     actuales.forEach((e, k) => { if (nuevos[k]) sincronizar(e, nuevos[k]); });
+    apagarVistas();
+  }
+  // Núcleo 2: las pestañas ya pasadas/visitadas (menos la actual) se ven apagadas.
+  function apagarVistas() {
+    if (!grupo) return;
+    const pasadas = leerPasadas();
+    document.querySelectorAll('.h2-tab').forEach((t, k) => t.classList.toggle('vista', grupo.paginas[k] !== pagina && pasadas.includes(grupo.paginas[k])));
   }
   // ¿Cómo interactúa?: las cards no cambian; solo se enciende o apaga el fondo según la opción elegida (1, 1-2 o 1-2-3).
-  function pintarCards(i) { if (archivo === 'interactua') document.querySelectorAll('.h2-card').forEach((c, k) => c.classList.toggle('on', k <= i)); }
+  // Cada gráfico (piano, transformar, generar) empieza a animarse al elegir su pestaña y sigue andando en las siguientes.
+  let tabMax = -1;
+  function pintarCards(i) {
+    if (archivo !== 'interactua') return;
+    document.querySelectorAll('.h2-card').forEach((c, k) => c.classList.toggle('on', k <= i));
+    tabMax = Math.max(tabMax, i);
+    const graficos = [['.h2-piano'], ['.h2-tf'], ['.h2-notas']];
+    graficos.forEach((sel, k) => { if (k <= tabMax) document.querySelectorAll(sel[0]).forEach((g) => g.classList.add('corre')); });
+  }
   function mostrarInicial() {
     if (!grupo) return;
+    document.documentElement.classList.add('tabs-inicio');
+    requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.remove('tabs-inicio')));
     Object.values(paneles).forEach((el) => { el.style.visibility = 'hidden'; });
     if (paneles[pagina]) paneles[pagina].style.visibility = 'visible';
     panelActivo = pagina;
     pintarCards(grupo.paginas.indexOf(pagina));
     if (grupo.paginas.indexOf(pagina) > 0) sincronizarFijos(pagina);      // sin animar: es la pestaña con la que se abre la pantalla
+    apagarVistas();
     if (pagina === 'canales-texto' && window.escribirPrompt) setTimeout(() => window.escribirPrompt(), 900);
+    if (window.alCambiarPestana) window.alCambiarPestana(pagina);
   }
   mostrarInicial();
   // Clic / toque en una pestaña: cambia dentro de la misma pantalla (nunca navega).
@@ -255,6 +362,14 @@
     if (i >= 0) cambiarTab(i);
   }, true);
 
+  // Cambio de pestaña sin animación: para cuando se confirma dónde está el slider al abrir la pantalla.
+  function cambiarInstantaneo(z) {
+    const h = document.documentElement;
+    h.classList.add('tabs-inicio');
+    cambiarTab(z);
+    Object.values(paneles).forEach((el) => el.getAnimations().forEach((a) => { try { a.finish(); } catch (e) { /* nada */ } }));
+    setTimeout(() => h.classList.remove('tabs-inicio'), 150);
+  }
   function cambiarTab(i) {
     const p = grupo.paginas[i];
     if (!paneles[p] || p === panelActivo) return;
@@ -262,6 +377,8 @@
     const saliente = paneles[panelActivo], entrante = paneles[p];
     pagina = p; panelActivo = p;
     tSwap = performance.now();
+    if (window.alCambiarPestana) window.alCambiarPestana(p);      // pantallas con sonido por pestaña (canales-sonido.js)
+    if (window.Efectos) window.Efectos.pestana();      // sonidito al cambiar de pestaña, en el momento (con slider, perilla o toque)
 
     if (p !== 'canales-texto' && window.cancelarPrompt) window.cancelarPrompt();      // si se estaba escribiendo el texto, se corta
     sincronizarFijos(p);          // pestañas, pulgar, título: cambian en el lugar (transiciones CSS)
@@ -289,16 +406,10 @@
     revisarPerilla();
     ledsTabs();
     moverPulgar(hw.fader);
-  }  // El pulgar dibujado del slider (núcleo 2) acompaña al slider real: 100 = arriba (14) … 0 = abajo (284).
-  function moverPulgar(v) {
-    const p = document.querySelector('.h2-pulgar');
-    const rango = p ? parseFloat(p.dataset.rango) || 270 : 270;
-    if (p && typeof v === 'number' && !Number.isNaN(v)) {
-      p.style.transition = 'top .09s linear';      // sigue al deslizante real sin retraso ni saltos
-      p.style.top = `${12 + ((100 - normFader(v)) / 100) * rango}px`;
-    }
   }
-  let tSwap = 0, timerZona = null;
+  // El pulgar dibujado del slider NO sigue el valor exacto del deslizante real: queda alineado con la pestaña elegida y se
+  // acomoda por tercios / cuartos (su posición sale de la plantilla de cada pestaña, ver sincronizarFijos), como en el gráfico.
+  function moverPulgar() { /* la posición la fija la pestaña activa */ }  let tSwap = 0, timerZona = null;
   function conTabs(v) {
     if (!grupo || v == null || navegando) return;
     const actual = grupo.paginas.indexOf(pagina);
@@ -386,12 +497,13 @@
     if (regla.tipo === 'inicio') { ir('bienvenido.html'); return; }      // portada: cualquier giro o click de la perilla avanza
     const n = dir === 0 ? CLICKS_PERILLA : girar(dir);
     if (regla.tipo === 'creacion') { if (window.creacionPerilla) window.creacionPerilla(dir); return; }
+    if (dir >= 0 && regla.tipo !== 'tabs' && bloqueada()) return;
     // En toda pantalla, girar la perilla a la izquierda vuelve a la anterior (si la pantalla ya lo resuelve distinto, lo hace el switch).
     if (dir < 0 && regla.atras && ['perillaPoco', 'deslizantePoco', 'botones4', 'pads', 'practica1', 'cancion', 'cualquierBoton'].includes(regla.tipo)) { ir(regla.atras); return; }
-    if (dir > 0 && ['pads', 'practica1'].includes(regla.tipo)) { ir(destino()); return; }
+    if (dir >= 0 && ['pads', 'practica1'].includes(regla.tipo)) { ir(destino()); return; }      // girar a la derecha o apretar
     switch (regla.tipo) {
       case 'quiz':      // ya respondida: la perilla sigue a la próxima pregunta; a la izquierda, vuelve a la intro
-        if (dir > 0 && quizRespondida()) { const c = document.getElementById('cta'); if (c) c.click(); }
+        if (dir >= 0 && quizRespondida()) { const c = document.getElementById('cta'); if (c) c.click(); }
         break;      // en las preguntas no se puede volver atrás
       case 'slides':
         if (dir >= 0 && n >= CLICKS_PERILLA) { if (!(window.Slides && window.Slides.next())) ir(destino()); }
@@ -406,16 +518,16 @@
       case 'cable':
       case 'piano':
         if (dir < 0 && regla.atras) ir(regla.atras);
-        else if (dir > 0 && regla.tipo === 'piano' && n >= CLICKS_PERILLA) ir(destino());
+        else if (dir >= 0 && regla.tipo === 'piano' && n >= CLICKS_PERILLA) ir(destino());
         break;
       case 'tabs':
         if (grupo.perilla) {            // la perilla recorre las tabs; en los extremos pasa a la pantalla de al lado
           const i = grupo.paginas.indexOf(pagina);
-          if (dir >= 0) { if (i < grupo.paginas.length - 1) cambiarTab(i + 1); else ir(grupo.siguiente); }
+          if (dir >= 0) { if (i < grupo.paginas.length - 1) cambiarTab(i + 1); else if (!bloqueada()) ir(grupo.siguiente); }
           else if (i > 0) cambiarTab(i - 1); else ir(grupo.atras);
           break;
         }
-        if (dir >= 0 && n >= CLICKS_PERILLA) ir(grupo.siguiente);
+        if (dir >= 0 && n >= CLICKS_PERILLA) { if (!bloqueada()) ir(grupo.siguiente); }
         else if (dir < 0 && grupo.atras) ir(grupo.atras);
         break;
       default:
@@ -423,10 +535,14 @@
   }
 
   let tRespuesta = 0, timerArpegio = null;
+  const avisarInteraccion = () => {};      // la música de fondo no se pausa al interactuar (solo se calla en los pianos y en la creación de la canción)
   function conBoton(n) {
+    avisarInteraccion();
+    if (/^(cualquierBoton|pads)$/.test(regla.tipo)) window.Efectos.elegir();
     switch (regla.tipo) {
       case 'inicio': ir('bienvenido.html'); break;
       case 'pads': break;      // núcleo 3 se pasa con la perilla
+      case 'perilla': if (window.alBoton) window.alBoton(n); break;      // AI Duet: los botones tocan el pianito
       case 'cualquierBoton': ir(destino()); break;
       case 'botones4': {      // 4 pads en pantalla = 4 botones, cada uno con el suyo: rosa, cian, amarillo y verde (el de más a la derecha)
         const pads = document.querySelectorAll('.eq-pad');
@@ -508,13 +624,15 @@
     if (d.tipo === 'estado' && d.estado) {
       if (d.estado.fader != null) {
         hw.fader = d.estado.fader;
+        try { sessionStorage.setItem(CLAVE_FADER, String(d.estado.fader)); } catch (e) { /* nada */ }
         if (anclaFader == null) { anclaFader = d.estado.fader; ultimoFader = d.estado.fader; }
         if (regla.tipo === 'tabs') {      // al arrancar la pantalla la tab ya es la que corresponde a donde está el deslizante
           const z = zonaDeslizante(hw.fader, grupo.paginas.length, null);
-          if (z !== grupo.paginas.indexOf(pagina)) cambiarTab(z);
+          if (z !== grupo.paginas.indexOf(pagina)) cambiarInstantaneo(z);
           moverPulgar(hw.fader);
         }
       }
+      if (regla.tipo === 'tabs') confirmarInicial();
       if (d.estado.jack != null) { hw.jack = d.estado.jack; cableAfuera = d.estado.jack !== 1; }
       // cierre: si el cable ya estaba desenchufado no hay nada que desconectar
       if (regla.tipo === 'cableFuera' && d.estado.jack === 0 && !navegando) setTimeout(() => { if (!navegando) ir('index.html'); }, 3000);

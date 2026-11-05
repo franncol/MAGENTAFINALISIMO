@@ -79,6 +79,7 @@ function responder(i) {
   respondida = true;
   const p = PREGUNTAS[actual];
   const acierto = i === p.correcta;
+  if (window.Efectos) { if (acierto) window.Efectos.acierto(); else window.Efectos.error(); }
   resultados.push(acierto);
   sessionStorage.setItem('quizParcial', JSON.stringify(resultados));
 

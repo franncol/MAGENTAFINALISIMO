@@ -34,7 +34,7 @@
   // Pantallas "de tutorial / umbral": cualquier cambio que las toque usa el barrido diagonal.
   const TUTORIAL = new Set([
     'index', 'bienvenido', 'equipo-jacks', 'equipo-perilla', 'equipo-slider', 'equipo-botones',
-    'como-funciona', 'progreso', 'como-interactua', 'progreso-2', 'ponete-a-prueba', 'cierre-2',
+    'como-funciona', 'progreso', 'como-interactua', 'progreso-2', 'progreso-3', 'ponete-a-prueba', 'cierre-2',
   ]);
 
   // Pantallas del tutorial propiamente dicho: entre ellas el cambio es el flotado común; el barrido
@@ -46,8 +46,8 @@
     tutorial: { color: [ROSA, AZUL], pantallas: ['index', 'bienvenido', 'equipo-jacks', 'equipo-perilla', 'equipo-slider', 'equipo-botones'] },
     n1: { color: [LILA, ROSA], pantallas: ['como-funciona', 'n1-magenta', 'modelo', 'canales', 'motor', 'grafico', 'progreso'] },
     n2: { color: [AZUL, CIAN], pantallas: ['como-interactua', 'interactua',
-      'apps', 'genie-info', 'ai-duet', 'ahora-te-toca', 'piano-genie', 'progreso-2'] },
-    n3: { color: [ROSA, LILA], pantallas: ['ponete-a-prueba', 'magenta-practica-1', 'magenta-practica-2', 'quiz-aviso', 'quiz-intro', 'quiz', 'cierre-1', 'crea-tu-musica', 'elegi-cancion', 'crea-cancion', 'cierre-2'] },
+      'apps', 'ahora-te-toca', 'genie-info', 'piano-genie', 'ai-duet', 'progreso-2'] },
+    n3: { color: [ROSA, LILA], pantallas: ['ponete-a-prueba', 'magenta-practica-1', 'magenta-practica-2', 'quiz-aviso', 'quiz-intro', 'quiz', 'cierre-1', 'crea-tu-musica', 'elegi-cancion', 'crea-cancion', 'progreso-3', 'cierre-2'] },
   };
   const nucleoDe = (n) => Object.keys(NUCLEOS).find((k) => NUCLEOS[k].pantallas.includes(n)) || 'tutorial';
 
