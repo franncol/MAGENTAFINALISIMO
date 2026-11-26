@@ -23,14 +23,15 @@ html, body, .stage { background: #121212; }
 /* ---------- Intro ---------- */
 .diseno--hd .qi-marco { position: absolute; left: 220px; top: 51px; width: 1480px; height: 910px; }
 .diseno--hd .qi-etq { position: absolute; left: 0; top: 0; width: 346.8px; height: 62.4px; border: 2.4px solid #26c3d1; background: rgba(38, 195, 209, .16); box-shadow: 0 0 24px #26c3d1; font: 700 24px/58px 'Orbitron', sans-serif; letter-spacing: .48px; color: #fff; padding-left: 21.6px; white-space: nowrap; }
-.diseno--hd .qi-titulo { position: absolute; left: 0; top: 96px; width: 1029.6px; font: 700 76.8px/normal 'Chakra Petch', sans-serif; letter-spacing: 1.536px; color: #ff3dbf; }
-.diseno--hd .qi-bajada { position: absolute; left: 0; top: 295.2px; width: 980.4px; font: 600 43.2px/normal 'Chakra Petch', sans-serif; letter-spacing: .864px; color: #fff; }
-.diseno--hd .qi-caja { position: absolute; left: 0; top: 504px; width: 894px; height: 361px; border: 2.4px solid #26c3d1; background: rgba(38, 195, 209, .08); box-shadow: 0 0 24px #26c3d1; }
-.diseno--hd .qi-caja__t { position: absolute; left: 58px; top: 35px; font: 700 24px/normal 'Chakra Petch', sans-serif; letter-spacing: .48px; color: #fff; white-space: nowrap; }
-.diseno--hd .qi-caja__ayuda { position: absolute; left: 58px; top: 294px; font: 700 24px/normal 'Chakra Petch', sans-serif; letter-spacing: .48px; color: #fff; white-space: pre; }
-.diseno--hd .qi-pads { position: absolute; left: 78px; top: 126px; width: 759px; height: 107px; display: block; pointer-events: none; }
-.diseno--hd .qi-logo { position: absolute; left: 1084.8px; top: 87.6px; width: 395.4px; height: 400.8px; object-fit: cover; pointer-events: none; }
-.diseno--hd .qi-pie { position: absolute; left: 0; right: 0; top: 955px; margin: 0 auto; width: fit-content; }
+.diseno--hd .qi-titulo { position: absolute; left: 0; top: 96px; width: 1029.6px; font: italic 700 64px/normal 'Chakra Petch', sans-serif; letter-spacing: 1.28px; color: #ff3dbf; }
+.diseno--hd .qi-bajada { position: absolute; left: 0; top: 282.2px; width: 980.4px; font: 400 34px/normal 'Chakra Petch', sans-serif; letter-spacing: .68px; color: #fff; }
+.diseno--hd .qi-caja { position: absolute; left: 0; top: 476px; width: 894px; height: 361px; border: 2.4px solid #26c3d1; background: rgba(38, 195, 209, .08); box-shadow: 0 0 24px #26c3d1; }
+.diseno--hd .qi-caja__t { position: absolute; left: 55.6px; top: 32.6px; font: 700 34px/normal 'Chakra Petch', sans-serif; letter-spacing: .68px; color: #fff; white-space: nowrap; }
+.diseno--hd .qi-caja__ayuda { position: absolute; left: 55.6px; top: 291.6px; font: 400 24px/normal 'Chakra Petch', sans-serif; letter-spacing: .48px; color: #fff; white-space: pre; }
+.diseno--hd .qi-pads { position: absolute; left: 73.6px; top: 120.6px; width: 761.6px; height: 112px; display: block; pointer-events: none; }
+.diseno--hd .qi-logo { position: absolute; left: 1277px; top: 143px; width: 143px; height: 150px; overflow: hidden; pointer-events: none; }
+.diseno--hd .qi-logo img { position: absolute; display: block; max-width: none; left: -63.72%; top: -66.36%; width: 232.55%; height: 224.51%; }
+.diseno--hd .qi-pie { position: absolute; left: 0; right: 0; top: 937px; margin: 0 auto; width: fit-content; }
 
 /* ---------- Preguntas ---------- */
 .diseno--hd .qh-col { position: absolute; left: 237px; top: 0; width: 1446px; height: 1080px; display: flex; flex-direction: column; justify-content: center; gap: 52px; }
@@ -87,7 +88,7 @@ html, body, .stage { background: #121212; }
 .diseno--hd .qh-col.resp .qh-dato { height: 147.6px; opacity: 1; }
 .diseno--hd .qh-dato__icono { position: absolute; left: 33.6px; top: 36px; width: 63.6px; height: 76.8px; border: 2.4px solid #26c3d1; background: rgba(38, 195, 209, .17); box-shadow: 0 0 24px #26c3d1; text-align: center; font: 900 36px/72px 'Orbitron', sans-serif; color: #fff; }
 .diseno--hd .qh-dato__etq { position: absolute; left: 147px; top: 24px; font: 700 24px/normal 'Orbitron', sans-serif; letter-spacing: .48px; color: #fd3db5; white-space: nowrap; }
-.diseno--hd .qh-dato__txt { position: absolute; left: 147px; top: 60px; width: 1270px; font: 700 24px/1.25 'Orbitron', sans-serif; letter-spacing: .48px; color: #fff; white-space: pre-line; }
+.diseno--hd .qh-dato__txt { position: absolute; left: 147px; top: 60px; width: 1270px; font: 400 28px/1.25 'Chakra Petch', sans-serif; letter-spacing: .56px; color: #fff; white-space: pre-line; }
 
 /* Pie: leyenda a la izquierda (antes de responder), progreso y perilla a la derecha */
 .diseno--hd .qh-pie { display: flex; align-items: center; justify-content: space-between; height: 120px; }
@@ -103,3 +104,11 @@ html, body, .stage { background: #121212; }
 .diseno--hd .qh-col:not(.resp) .qh-gif { display: none; }
 .diseno--hd .qh-col.resp #pildora { display: none; }
 .diseno--hd .qh-gif { animation: h2-gif-aparece .35s cubic-bezier(.16, 1, .3, 1) .1s backwards; }
+
+/* Anillo de líneas de neón del logo (Figma "GoogleMagenta"): capas SVG, algunas rotadas */
+.diseno--hd .qi-anillo { position: absolute; left: 1203px; top: 53px; width: 306.27px; height: 307.004px; pointer-events: none; }
+.diseno--hd .qi-anillo > div { position: absolute; }
+.diseno--hd .qi-anillo .rot { display: flex; align-items: center; justify-content: center; container-type: size; }
+.diseno--hd .qi-anillo .rot > div { flex: none; position: relative; }
+.diseno--hd .qi-anillo .in { position: absolute; }
+.diseno--hd .qi-anillo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; }

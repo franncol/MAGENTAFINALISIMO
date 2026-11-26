@@ -2,7 +2,7 @@
   Creá tu canción (crea-cancion.html), en una sola página con tres fases:
     2 · la persona toca 4 notas con los pads: cada pad dispara la siguiente nota de la canción (el ritmo es el original,
         no depende de cuándo se aprieta),
-    3 · carga: la IA "termina" la canción (25 notas que van apareciendo mientras avanza la barra),
+    3 · carga: la IA "termina" la canción (las notas que van apareciendo mientras avanza la barra),
     4 · la canción completa suena sobre el piano roll con su ritmo original; se puede escuchar de nuevo o probar otra.
   Las notas (midi + duración) de cada canción están en canciones.js.
 */
@@ -36,7 +36,11 @@
     return nota;
   });
   const usuario = notas.slice(0, 4);
-  const ia = notas.slice(4, 29);
+  const ia = notas.slice(4);
+  const N_IA = ia.length;      // cuántas notas pone la IA depende de la canción (no siempre 25)
+  $('cuenta3').textContent = `Notas generadas: 0 / ${N_IA}`;
+  $('cuenta4').textContent = `Notas generadas: ${N_IA} / ${N_IA}`;
+  $('n-ia').textContent = `${N_IA} de la IA`;
   const finX = X0 + total * PX;
   const mMin = Math.min(...notas.map((n) => n.midi)), mMax = Math.max(...notas.map((n) => n.midi));
   const yDe = (midi) => Y_MAX - ((midi - mMin) / Math.max(1, mMax - mMin)) * (Y_MAX - Y_MIN);
@@ -159,15 +163,16 @@
         if (k >= 1) { desde = e.a; i++; tIni = performance.now(); }
       }
       barra.style.width = (prog * 100) + '%';
-      const debe = Math.min(25, Math.floor(prog * 25.99));
+      const terminado = i >= ETAPAS.length;
+      const debe = terminado ? N_IA : Math.min(N_IA, Math.floor(prog * (N_IA + 0.99)));      // al terminar las barras, salen todas las que falten
       while (hechas < debe) {
         const n = ia[hechas];
         ponerNota(rolls[3], n, 'ia');
         cab.style.left = (n.x + n.w + 6) + 'px';
         hechas++;
       }
-      $('cuenta3').textContent = `Notas generadas: ${hechas} / 25`;
-      if (i >= ETAPAS.length) { espera(120, () => irFase(4)); return; }
+      $('cuenta3').textContent = `Notas generadas: ${hechas} / ${N_IA}`;
+      if (terminado) { espera(120, () => irFase(4)); return; }
       requestAnimationFrame(paso);
     }
     requestAnimationFrame(paso);

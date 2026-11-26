@@ -18,8 +18,8 @@ html, body, .stage { background: #121212; }
 .diseno--hd .h2-bajada {
   position: absolute;
   text-align: center;
-  font: 600 34px/1.37 'Orbitron', sans-serif;
-  letter-spacing: -.34px;
+  font: 400 34px/1.3 'Chakra Petch', sans-serif;
+  letter-spacing: 0;
   color: #fff;
 }
 .diseno--hd .h2-rosa, .diseno--hd .h2-titulo.h2-rosa { color: #ff3dbf; }
@@ -29,7 +29,7 @@ html, body, .stage { background: #121212; }
 /* Texto grande en Orbitron Bold (Piano Genie, AI Duet, descripciones) */
 .diseno--hd .h2-t {
   position: absolute;
-  font: 700 34px/1.35 'Orbitron', sans-serif;
+  font: 400 34px/1.3 'Chakra Petch', sans-serif;
   color: #dcd6f2;
 }
 .diseno--hd .h2-t--centro { text-align: center; }
@@ -97,7 +97,7 @@ html, body, .stage { background: #121212; }
   top: 483px;
   width: 400px;
   text-align: center;
-  font: 600 20px/1.4 'Orbitron', sans-serif;
+  font: 400 24px/1.4 'Chakra Petch', sans-serif;
   color: #ff3dbf;
   white-space: nowrap;
 }
@@ -106,7 +106,7 @@ html, body, .stage { background: #121212; }
   top: 703px;
   width: 400px;
   text-align: center;
-  font: 600 20px/1.4 'Orbitron', sans-serif;
+  font: 400 24px/1.4 'Chakra Petch', sans-serif;
   color: #fff;
   white-space: nowrap;
 }
@@ -157,11 +157,11 @@ html, body, .stage { background: #121212; }
   position: absolute;
   top: 576px;
   width: 448px;
-  font: 700 23px/1.35 'Orbitron', sans-serif;
+  font: 400 28px/1.3 'Chakra Petch', sans-serif;
   color: #dcd6f2;
 }
-.diseno--hd .h2-herr { position: absolute; font: 700 23px/1.35 'Orbitron', sans-serif; color: #fff; white-space: nowrap; }
-.diseno--hd .h2-herr--azul { color: #4f7bff; }
+.diseno--hd .h2-herr { position: absolute; font: 400 28px/1.35 'Chakra Petch', sans-serif; color: #fff; white-space: nowrap; }
+.diseno--hd .h2-herr--azul { color: #4f7bff; font: 700 23px/1.35 'Orbitron', sans-serif; }
 .diseno--hd .h2-panel {
   position: absolute;
   border: 1px solid #a166f4;
@@ -247,3 +247,6 @@ html, body, .stage { background: #121212; }
 .diseno--hd .gi-flecha { position: absolute; width: 51px; height: 51px; }
 .diseno--hd .gi-flecha img { position: absolute; display: block; max-width: none; inset: -24.51% -20.34%; width: 140.68%; height: 149.02%; }
 .diseno--hd .gi-botones { position: absolute; width: 493px; height: 257px; display: block; }
+
+/* Piano Genie: la flecha entre 8 botones y 88 teclas apunta a la derecha */
+.diseno--hd .gi-flecha img { transform: rotate(-90deg); }

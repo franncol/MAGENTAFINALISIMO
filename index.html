@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="transicion.js"></script>
   <title>Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="transicion.css">
 </head>
@@ -20,6 +23,12 @@
         <div class="g-lineas" aria-hidden="true"></div>
         <div class="g-barrido" aria-hidden="true"></div>
       </div>
+    </div>
+    <!-- Píldora del diseño de Figma (frame de 1440 px de ancho): todo se escala con --u. El clic lo recibe todo el .inicio. -->
+    <div class="inicio__pildora" aria-label="Tocá un botón para empezar">
+      <span class="inicio__pildora-icono"></span>
+      <span class="inicio__pildora-boton"><img src="assets/inicio/boton-empezar.png" alt=""></span>
+      <span class="inicio__pildora-texto">TOCÁ UN BOTON PARA EMPEZAR</span>
     </div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
       <filter id="solo-rojo" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>

@@ -42,7 +42,7 @@ html, body, .stage { background: #121212; }
 .cc-cambiar .ico { position: absolute; left: 4px; top: 3px; width: 35px; height: 35px; border-radius: 50%; background: #b89bff; overflow: hidden; }
 .cc-cambiar .ico img { position: absolute; max-width: none; left: -144.11%; top: -280.58%; width: 417.38%; height: 609.53%; display: block; }
 .cc-ayuda { margin: 0; font: 400 20px/normal 'Chakra Petch', sans-serif; color: #d9d3dc; white-space: nowrap; }
-.cc-ayuda b { font-weight: 700; color: #f4f0f5; }
+.cc-ayuda b { font-weight: 400; color: #f4f0f5; }
 .cc-pads { display: flex; gap: 16px; width: 1150px; height: 267px; }
 .cc-pad { box-sizing: border-box; flex: 0 0 275px; height: 265px; border-radius: 20px; padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; color: #0e0d12; cursor: pointer; user-select: none; transition: transform .12s ease, filter .12s ease, box-shadow .2s; }
 .cc-pad small { font: 400 16px/normal 'Orbitron', sans-serif; opacity: .75; }

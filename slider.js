@@ -1,4 +1,4 @@
-// Slider de volumen compartido por las pantallas de "¿Cómo interactúa?".
+﻿// Slider de volumen compartido por las pantallas de "¿Cómo interactúa?".
 // La posición del pulgar indica en qué pantalla estás; al soltarlo en otra marca se navega a esa pantalla.
 (() => {
   const slider = document.querySelector('.slider');
@@ -12,7 +12,6 @@
     { x: 599, href: 'apps-continue.html' },
     { x: 732, href: 'apps-generate.html' },
     { x: 846, href: 'apps-interpolacion.html' },
-    { x: 970, href: 'apps-temperatura.html' },
     { x: 1101, href: 'ahora-te-toca.html' },
     { x: 1162, href: 'piano-genie.html' }, // final de la pista = siguiente
   ];

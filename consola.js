@@ -1,4 +1,4 @@
-/*
+﻿/*
   CONSOLA (pantallas) — traduce lo que hace el tablero (Arduino) en acciones de ESTA pantalla.
 
   Se incluye en todas las pantallas. Si la pantalla se abre sola (sin consola.html) no hace nada, así que el
@@ -12,6 +12,15 @@
 */
 (() => {
   'use strict';
+  // ===================== TECLA R: REINICIAR EL RECORRIDO =====================
+  // Borra todo lo guardado y vuelve a la portada. Dentro de consola.html lo hace el contenedor, así el Arduino sigue conectado.
+  document.addEventListener('keydown', (e) => {
+    if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || String(e.key).toLowerCase() !== 'r') return;
+    try { sessionStorage.clear(); } catch (err) { /* nada */ }
+    if (window.parent !== window) window.parent.postMessage({ fuente: 'pagina', tipo: 'reiniciar' }, '*');
+    else location.replace('index.html');
+  });
+
   if (window.parent === window) return;
 
   // ===================== AJUSTES =====================
@@ -83,7 +92,7 @@
     'quiz':                 { tipo: 'quiz', atras: 'quiz-intro.html', leds: { PIANO: 'T' } },   // pads 1-4 eligen; después cualquier pad sigue
     'cierre-1':             { tipo: 'pads', atras: 'quiz-intro.html', leds: { PIANO: 'T' } },   // cualquier botón sigue
     'crea-tu-musica':       { tipo: 'perilla', atras: 'cierre-1.html', leds: { PERILLA: 'T' } },                                           // pasa sola (ver cierre-1.html)
-    'elegi-cancion':        { tipo: 'cancion', atras: 'crea-tu-musica.html', leds: { PIANO: 'T' } },   // botones 1-3 eligen la canción
+    'elegi-cancion':        { tipo: 'cancion', atras: 'crea-tu-musica.html', leds: { PIANO: 'T', PERILLA: 'T' } },   // carrusel: la perilla recorre y elige; cada botón elige la canción de su color
     'crea-cancion':         { tipo: 'creacion', atras: 'elegi-cancion.html', leds: { PIANO: 'T' } },   // pads 1-4 (ver cancion.js)
     'progreso-3':           { tipo: 'perilla', sig: 'cierre-2.html', atras: 'crea-cancion.html', leds: { PERILLA: 'T' } },      // girar o apretar la perilla sigue al cierre
     'cierre-2':             { tipo: 'cableFuera', leds: { JACK: 'T' } },
@@ -93,7 +102,7 @@
   const GRUPOS = [
     { archivo: 'canales', paginas: ['canales-midi', 'canales-audio', 'canales-texto'], siguiente: 'motor.html', atras: 'modelo.html' },
     { archivo: 'interactua', paginas: ['interactua-tocar', 'interactua-transformar', 'interactua-generar'], siguiente: 'apps.html', atras: 'como-interactua.html' },
-    { archivo: 'apps', paginas: ['apps-continue', 'apps-generate', 'apps-interpolacion', 'apps-temperatura'], siguiente: 'ahora-te-toca.html', atras: 'interactua.html#ultima' },
+    { archivo: 'apps', paginas: ['apps-continue', 'apps-generate', 'apps-interpolacion'], siguiente: 'ahora-te-toca.html', atras: 'interactua.html#ultima' },
   ];
   // ===================== BASE =====================
   const archivo = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/i, '') || 'index';
@@ -216,7 +225,7 @@
   const RECORRIDOS = [
     ['modelo', 'canales', 'motor', 'grafico', 'progreso'],            // núcleo 1: desde "Así se alimenta el modelo" (MAgenTA lleva sus propios puntos de tarjeta)
     ['interactua', 'apps', 'ahora-te-toca', 'genie-info', 'piano-genie', 'ai-duet', 'progreso-2'],            // núcleo 2: desde la pantalla que sigue a "¿Cómo interactúa?"
-    ['magenta-practica-1', 'magenta-practica-2', 'quiz-aviso', 'quiz-intro', 'cierre-1', 'crea-tu-musica', 'elegi-cancion', 'crea-cancion'],            // núcleo 3: desde la que sigue a "Ponete a prueba"
+    ['magenta-practica-1', 'magenta-practica-2', 'quiz-aviso', 'quiz-intro', 'cierre-1', 'crea-tu-musica'],            // núcleo 3: desde la que sigue a "Ponete a prueba" hasta antes de elegir canción (de ahí en más es la etapa final, sin puntos)
   ];
   (() => {
     const recorrido = RECORRIDOS.find((r) => r.includes(archivo));
@@ -271,7 +280,7 @@
   { const e = document.createElement('style'); e.textContent = '.tabs-inicio .h2-tab,.tabs-inicio .n1h-tab,.tabs-inicio .n1h-tab *,.tabs-inicio .h2-pulgar,.tabs-inicio .h2-card,.tabs-inicio .h2-card *{transition:none !important}'; document.head.appendChild(e); }
   const revisarPerilla = () => { if (grupo && grupo.paginas.every((p) => leerPasadas().includes(p))) document.documentElement.classList.add('perilla-lista'); };
   revisarPerilla();
-  if (pagina === 'index') { try { sessionStorage.removeItem(CLAVE_VISTAS); sessionStorage.removeItem('quizParcial'); sessionStorage.removeItem('quizResultados'); } catch (e) { /* nada */ } }
+  if (pagina === 'index') { try { sessionStorage.clear(); } catch (e) { /* nada */ } }      // en la portada el recorrido arranca de cero
 
   // Zona del deslizante (0 = arriba = primera tab). Con histéresis respecto de la tab actual.
   const normFader = (v) => Math.min(100, Math.max(0, ((v - FADER_MIN) / (FADER_MAX - FADER_MIN)) * 100));
@@ -499,7 +508,7 @@
     if (regla.tipo === 'creacion') { if (window.creacionPerilla) window.creacionPerilla(dir); return; }
     if (dir >= 0 && regla.tipo !== 'tabs' && bloqueada()) return;
     // En toda pantalla, girar la perilla a la izquierda vuelve a la anterior (si la pantalla ya lo resuelve distinto, lo hace el switch).
-    if (dir < 0 && regla.atras && ['perillaPoco', 'deslizantePoco', 'botones4', 'pads', 'practica1', 'cancion', 'cualquierBoton'].includes(regla.tipo)) { ir(regla.atras); return; }
+    if (dir < 0 && regla.atras && ['perillaPoco', 'deslizantePoco', 'botones4', 'pads', 'practica1', 'cualquierBoton'].includes(regla.tipo)) { ir(regla.atras); return; }
     if (dir >= 0 && ['pads', 'practica1'].includes(regla.tipo)) { ir(destino()); return; }      // girar a la derecha o apretar
     switch (regla.tipo) {
       case 'quiz':      // ya respondida: la perilla sigue a la próxima pregunta; a la izquierda, vuelve a la intro
@@ -519,6 +528,11 @@
       case 'piano':
         if (dir < 0 && regla.atras) ir(regla.atras);
         else if (dir >= 0 && regla.tipo === 'piano' && n >= CLICKS_PERILLA) ir(destino());
+        break;
+      case 'cancion':      // carrusel de canciones: girar recorre (apretar la perilla no elige: se elige con el botón de color); a la izquierda de la primera, vuelve
+        if (!window.Carrusel) break;
+        if (dir > 0) window.Carrusel.siguiente();
+        else if (dir < 0) { if (!window.Carrusel.anterior() && regla.atras) ir(regla.atras); }
         break;
       case 'tabs':
         if (grupo.perilla) {            // la perilla recorre las tabs; en los extremos pasa a la pantalla de al lado

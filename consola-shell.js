@@ -26,7 +26,18 @@
 
   const estado = { conectado: false, listo: false, jack: null, fader: null, presencia: null };
   let ledDeseado = { JACK: '0', PERILLA: '0', SLIDER: '0', PIANO: '0' };
+  let ledPagina = Object.assign({}, ledDeseado);   // lo que pide la pantalla (con el aviso de cable puesto, ledDeseado es otra cosa)
   let ledEnviado = {};
+
+  // Pantallas "adentro de un núcleo": ahí un cable desenchufado es un aviso. Las de cambio de cable (progreso, progreso-2),
+  // el tutorial, la portada, el final y los cierres no figuran: ahí enchufar y desenchufar es parte del recorrido.
+  const PANTALLAS_NUCLEO = new Set([
+    'como-funciona', 'n1-magenta', 'modelo', 'canales', 'motor', 'grafico',                                             // núcleo 1
+    'como-interactua', 'interactua', 'apps', 'ahora-te-toca', 'genie-info', 'piano-genie', 'ai-duet',                  // núcleo 2
+    'ponete-a-prueba', 'magenta-practica-1', 'magenta-practica-2', 'quiz-aviso', 'quiz-intro', 'quiz', 'cierre-1',     // núcleo 3
+    'crea-tu-musica', 'elegi-cancion', 'crea-cancion',
+  ]);
+  const CONFIRMA_CABLE_MS = 300;      // el cable tiene que seguir afuera este tiempo para mostrar el aviso (filtra un rebote del contacto)
 
   let puerto = null, lector = null, escritor = null;
   let colaEscritura = Promise.resolve();
@@ -64,6 +75,44 @@
     log('→ ' + texto);
   }
 
+  // ---------- aviso de cable desconectado ----------
+  // La pantalla de adentro NO se toca: queda congelada atrás (inert, sin eventos del tablero) y al volver a enchufar sigue donde estaba.
+  const cableEl = $('cable');
+  const cableLienzo = $('cable-lienzo');
+  let avisoCable = false, timerCable = null;
+  const paginaActual = () => {
+    try { return iframe.contentWindow.location.pathname.split('/').pop().replace(/\.html$/i, '') || 'index'; } catch (e) { return ''; }
+  };
+  function ajustarCable() {      // lienzo de 1920x1080 escalado y centrado, igual que stage.js
+    const escala = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    cableLienzo.style.transform = `translate(${(window.innerWidth - 1920 * escala) / 2}px, ${(window.innerHeight - 1080 * escala) / 2}px) scale(${escala})`;
+  }
+  function aplicarLeds() {      // con el aviso solo titila el LED del jack; al volver, vuelven los de la pantalla
+    for (const l of LEDS) ledDeseado[l] = avisoCable ? (l === 'JACK' ? 'T' : '0') : ledPagina[l];
+    sincronizarLeds();
+  }
+  function revisarCable() {
+    const debe = estado.conectado && estado.jack === 0 && PANTALLAS_NUCLEO.has(paginaActual());
+    if (debe === avisoCable) { clearTimeout(timerCable); timerCable = null; return; }
+    if (debe) {      // mostrarlo recién si sigue afuera pasado un instante
+      if (timerCable) return;
+      timerCable = setTimeout(() => { timerCable = null; revisarCable2(); }, CONFIRMA_CABLE_MS);
+      return;
+    }
+    revisarCable2();
+  }
+  function revisarCable2() {
+    const debe = estado.conectado && estado.jack === 0 && PANTALLAS_NUCLEO.has(paginaActual());
+    if (debe === avisoCable) return;
+    avisoCable = debe;
+    cableEl.hidden = !debe;
+    iframe.inert = debe;
+    if (debe) ajustarCable(); else enfocar();
+    aplicarLeds();
+  }
+  window.addEventListener('resize', ajustarCable);
+  setInterval(revisarCable, 500);      // por si la pantalla de adentro cambia sin recargar
+
   function sincronizarLeds() {
     if (!estado.listo) return;
     for (const l of LEDS) {
@@ -94,6 +143,8 @@
     else if (nombre === 'FADER') estado.fader = valor;
     else if (nombre === 'PRESENCIA') estado.presencia = valor;
 
+    revisarCable();
+    if (avisoCable && nombre !== 'JACK') return;      // con el aviso puesto la pantalla de atrás no recibe perilla, botones ni deslizante
     mandar({ tipo: 'evento', nombre, valor, linea: txt });
   }
 
@@ -166,14 +217,18 @@
   }
 
   // Si ya autorizaste el puerto antes, Chrome deja abrirlo solo, sin selector.
+  let abriendo = false;
   async function conectarAuto() {
-    if (!('serial' in navigator) || estado.conectado) return;
+    if (!('serial' in navigator) || estado.conectado || abriendo) return;
+    abriendo = true;
     try {
       const puertos = await navigator.serial.getPorts();
       if (puertos.length) await abrir(puertos[0]);
     } catch (err) {
       decir(mensajeError(err));
       log('Auto-conexión falló: ' + (err && err.message));
+    } finally {
+      abriendo = false;
     }
   }
 
@@ -190,6 +245,7 @@
     pintar();
     decir(texto || '');
     mandar({ tipo: 'estado', estado });
+    revisarCable();
     if (p) p.close().catch(() => {});
   }
 
@@ -323,34 +379,52 @@
     } catch (e) { /* nada */ }
   });
 
+  // ---------- reiniciar el recorrido (tecla R) ----------
+  // Solo cambia la pantalla de adentro: no recarga el contenedor, así no se corta la conexión con el Arduino.
+  function reiniciar() {
+    try { sessionStorage.clear(); } catch (e) { /* nada */ }
+    pausaHasta = 0; clearTimeout(timerPausa);
+    for (const l of LEDS) ledPagina[l] = '0';
+    aplicarLeds();
+    pantalla().location.replace(new URL('index.html', location.href).href);
+  }
+  window.addEventListener('keydown', (e) => {      // por si el foco quedó en el panel del Arduino y no en la pantalla
+    if (!e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && e.key.toLowerCase() === 'r') reiniciar();
+  });
+
   // ---------- mensajes de las pantallas ----------
   window.addEventListener('message', (e) => {
     if (e.source !== iframe.contentWindow) return;
     const d = e.data;
     if (!d || d.fuente !== 'pagina') return;
-    if (d.tipo === 'musica') { quiereMusica = !!d.suena; ajustarFondo(); }
+    if (d.tipo === 'reiniciar') reiniciar();
+    else if (d.tipo === 'musica') { quiereMusica = !!d.suena; ajustarFondo(); }
     else if (d.tipo === 'interaccion') {      // la persona toca algo: la música de fondo se pausa y vuelve sola un rato después
       pausaHasta = performance.now() + PAUSA_INTERACCION_MS; ajustarFondo();
       clearTimeout(timerPausa); timerPausa = setTimeout(ajustarFondo, PAUSA_INTERACCION_MS + 50);
     }
     else if (d.tipo === 'hola') mandar({ tipo: 'estado', estado });
     else if (d.tipo === 'leds' && d.modos) {
-      for (const l of LEDS) if (l in d.modos) ledDeseado[l] = String(d.modos[l]);
-      sincronizarLeds();
+      for (const l of LEDS) if (l in d.modos) ledPagina[l] = String(d.modos[l]);
+      aplicarLeds();
     }
   });
 
   // Cada pantalla nueva: devolver el foco al iframe para que sigan andando las teclas.
-  iframe.addEventListener('load', enfocar);
+  iframe.addEventListener('load', () => { enfocar(); revisarCable(); });
 
   btnConectar.addEventListener('click', conectarManual);
   btnDesconectar.addEventListener('click', desconectarManual);
   btnChip.addEventListener('click', () => { monitor.hidden = !monitor.hidden; pintar(); });
 
+  // El panel del Arduino (botón "Conectar", monitor) queda oculto: solo se ve con consola.html?panel
+  if (/[?&]panel\b/.test(location.search)) document.body.classList.add('panel');
+
   if ('serial' in navigator) {
     navigator.serial.addEventListener('disconnect', (e) => { if (e.target === puerto) alDesconectar('Se desconectó el Arduino.'); });
     navigator.serial.addEventListener('connect', () => { if (!estado.conectado) conectarAuto(); });
     conectarAuto();
+    setInterval(() => { if (!estado.conectado && !abriendo) conectarAuto(); }, 3000);      // si el Arduino se enchufa o se reinicia después, se reconecta solo
   } else {
     decir('Este navegador no soporta Web Serial. Usá Chrome o Edge.');
   }

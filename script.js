@@ -32,6 +32,20 @@ inicio.addEventListener('click', () => {
     return f;
   });
 
+  // La píldora "Tocá un botón" también se rompe: copias suyas en rojo, cian y franjas (se mueven en px de pantalla).
+  const pildora = inicio.querySelector('.inicio__pildora');
+  const copiaPildora = (clase, filtro) => {
+    const c = pildora.cloneNode(true);
+    c.classList.add('g-pil', clase);
+    c.setAttribute('aria-hidden', 'true'); c.removeAttribute('aria-label');
+    if (filtro) c.style.filter = filtro;
+    inicio.appendChild(c);
+    return c;
+  };
+  const pRojo = copiaPildora('g-rojo', 'url(#solo-rojo)');
+  const pCian = copiaPildora('g-cian', 'url(#solo-cian)');
+  const pFranjas = Array.from({ length: 3 }, () => copiaPildora('g-franja'));
+
   const azar = (a, b) => a + Math.random() * (b - a);
   const signo = () => (Math.random() < 0.5 ? -1 : 1);
 
@@ -41,6 +55,18 @@ inicio.addEventListener('click', () => {
     gsap.set(rojo, { x: -d, y: azar(-2, 2), opacity: azar(.55, .9) });
     gsap.set(cian, { x: d, y: azar(-2, 2), opacity: azar(.55, .9) });
     gsap.set(base, { x: signo() * azar(0, 6) * fuerza });
+    gsap.set(pRojo, { x: -d, y: azar(-2, 2), opacity: azar(.55, .9) });
+    gsap.set(pCian, { x: d, y: azar(-2, 2), opacity: azar(.55, .9) });
+    gsap.set(pildora, { x: signo() * azar(0, 6) * fuerza });
+    pFranjas.forEach((f) => {
+      if (Math.random() < 0.4) { gsap.set(f, { opacity: 0 }); return; }
+      const arriba = azar(0, 85), alto = azar(10, 45);
+      gsap.set(f, {
+        opacity: 1,
+        clipPath: `inset(${arriba}% 0 ${Math.max(0, 100 - arriba - alto)}% 0)`,
+        x: signo() * azar(15, 60) * fuerza,
+      });
+    });
     franjas.forEach((f) => {
       if (Math.random() < 0.35) { gsap.set(f, { opacity: 0 }); return; }
       const arriba = azar(0, 92), alto = azar(2, 14);
@@ -56,6 +82,8 @@ inicio.addEventListener('click', () => {
     gsap.set([rojo, cian], { opacity: 0, x: 0, y: 0 });
     gsap.set(base, { x: 0 });
     gsap.set(franjas, { opacity: 0, x: 0 });
+    gsap.set([pRojo, pCian, ...pFranjas], { opacity: 0, x: 0, y: 0 });
+    gsap.set(pildora, { x: 0 });
   }
 
   function rafaga() {

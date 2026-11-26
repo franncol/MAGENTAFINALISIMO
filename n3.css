@@ -90,7 +90,7 @@
 .diseno--hd .qa-titulo { position: absolute; left: 92px; top: 146px; width: 1736px; margin: 0; text-align: right; font: italic 700 84px/normal 'Chakra Petch', sans-serif; letter-spacing: 1.68px; white-space: nowrap; }
 .qa-azul { color: #4f7bff; }
 .qa-rosa { color: #ff3dbf; }
-.diseno--hd .qa-texto { position: absolute; left: 416px; top: 275px; width: 1090px; margin: 0; text-align: center; font: 600 24px/1.37 'Orbitron', sans-serif; letter-spacing: -.24px; color: #fff; }
+.diseno--hd .qa-texto { position: absolute; left: 416px; top: 275px; width: 1090px; margin: 0; text-align: center; font: 400 34px/1.3 'Chakra Petch', sans-serif; letter-spacing: 0; color: #fff; }
 .diseno--hd .qa-pie { position: absolute; left: 0; right: 0; top: 866px; margin: 0 auto; width: fit-content; }.qa-mascota { position: absolute; left: 740px; top: 388px; width: 439px; height: 471px; overflow: hidden; pointer-events: none; }
 .qa-mascota img { position: absolute; left: -33.88%; top: -50.84%; width: 155.53%; height: 205.01%; max-width: none; }
 
@@ -107,7 +107,7 @@
 }
 .mp-back__texto {
   text-align: left;
-  font: 700 28px/1.1 'Chakra Petch', sans-serif;
+  font: 400 28px/1.1 'Chakra Petch', sans-serif;
   letter-spacing: -.28px;
   text-transform: uppercase;
   color: #fff;
@@ -143,4 +143,4 @@ html, body, .stage { background: #121212; }
 /* Cara trasera de las cards del proceso creativo (texto como en el Figma: 24px, mayúsculas, palabras clave en el color de la card) */
 .pr-card .mp-back__titulo { transform: translateX(-50%); }
 .pr-card .pr-texto { position: absolute; left: 32px; top: 108px; width: 305px; text-align: left; font: 400 24px/1.1 'Chakra Petch', sans-serif; letter-spacing: .24px; text-transform: uppercase; color: #fff; }
-.pr-card .pr-texto b { font-weight: 700; color: var(--c2); }
+.pr-card .pr-texto b { font-weight: 400; color: var(--c2); }
