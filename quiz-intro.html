@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="transicion.js"></script>
+  <title>Quiz | Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;700;900&family=Roboto+Condensed:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="n1-hd.css">
+  <link rel="stylesheet" href="quiz-hd.css">
+  <link rel="stylesheet" href="transicion.css">
+</head>
+<body data-sig="quiz.html">
+  <div class="stage" id="stage">
+    <img class="glich" src="assets/n1hd/fondo.png" alt="">
+    <main class="diseno diseno--hd">
+      <div class="qi-marco">
+        <div class="qi-etq">QUIZ - 5 PREGUNTAS</div>
+        <h1 class="qi-titulo">PONÉ A PRUEBA TUS CONOCIMIENTOS</h1>
+        <p class="qi-bajada">Cinco preguntas sobre cómo la IA crea música, qué es el MIDI y cómo genera melodías.</p>
+
+        <section class="qi-caja">
+          <p class="qi-caja__t">¿CÓMO SE RESPONDE?</p>
+          <img class="qi-pads" src="assets/quiz/intro-pads.svg" alt="">
+          <p class="qi-caja__ayuda">Botones 1 a 4: elegir una respuesta  ·  Cualquier pad: seguir</p>
+        </section>
+
+                <div class="qi-anillo" aria-hidden="true">
+          <div style="inset:0 3.73% 9.14% 5.89%"><div class="in" style="inset:-14.25% -14.05% -11.57% -12.7%"><img src="assets/quiz/anillo-1.svg" alt=""></div></div>
+          <div style="inset:3.29% 0 2.96% 5.21%"><div class="in" style="inset:-13.71% -12.65% -15.08% -11.87%"><img src="assets/quiz/anillo-2.svg" alt=""></div></div>
+          <div class="rot" style="inset:-10.33% -16.76% -17.17% -11.71%"><div style="height:hypot(59.6181cqw,41.7995cqh);width:hypot(40.3819cqw,-58.2005cqh);rotate:-55.11deg"><div class="in" style="inset:-63.39% -75.05% -68.85% -61.23%"><img src="assets/quiz/anillo-3.svg" alt=""></div></div></div>
+          <div class="rot" style="inset:-12.31% -16.92% -12.36% -7.8%"><div style="height:hypot(48.1706cqw,53.669cqh);width:hypot(51.8294cqw,-46.331cqh);rotate:-41.85deg"><div class="in" style="inset:-0.17% -0.3% -0.27% -0.18%"><img src="assets/quiz/anillo-4.svg" alt=""></div></div></div>
+          <div class="rot" style="inset:-7.58% -13.08% -12.51% -13.78%"><div style="height:hypot(31.9327cqw,59.2691cqh);width:hypot(68.0673cqw,-40.7309cqh);rotate:-29.59deg"><div class="in" style="inset:-0.18% -0.25% -0.36% -0.21%"><img src="assets/quiz/anillo-5.svg" alt=""></div></div></div>
+          <div style="inset:10.54% 6.08% 0.94% 2.12%"><div class="in" style="inset:-11.85% -12.33% -15.11% -12.82%"><img src="assets/quiz/anillo-6.svg" alt=""></div></div>
+          <div style="inset:7.17% 8.21% 3.5% 4.9%"><div class="in" style="inset:-12.63% -12.67% -12.98% -13.82%"><img src="assets/quiz/anillo-7.svg" alt=""></div></div>
+          <div style="inset:1.55% 11.78% 3.87% 2.4%"><div class="in" style="inset:-4.05% -4.29% -4.13% -5.4%"><img src="assets/quiz/anillo-8.svg" alt=""></div></div>
+        </div>
+        <div class="qi-logo" role="img" aria-label="Logo Google Magenta"><img src="assets/quiz/intro-logo-raw.png" alt=""></div>
+      </div>
+
+      <a class="qh-pildora qi-pie" href="quiz.html">
+        <span class="qh-pildora__icono"><img src="assets/quiz/icono-pad.svg" alt=""></span>
+        <span class="qh-pildora__texto">TOCÁ CUALQUIER BOTÓN</span>
+      </a>
+    </main>
+  </div>
+  <script src="stage.js"></script>
+  <script>
+    // Cada intento arranca de cero; cualquier botón (teclas 1 a 4) empieza el quiz.
+    sessionStorage.removeItem('quizParcial');
+    document.addEventListener('keydown', (e) => { if (/^[1-4]$/.test(e.key)) irA('quiz.html'); });
+  </script>
+  <script src="consola.js"></script>
+</body>
+</html>

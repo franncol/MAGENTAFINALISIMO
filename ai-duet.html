@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="transicion.js"></script>
+  <title>AI Duet | Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="nucleo2-hd.css">
+  <link rel="stylesheet" href="transicion.css">
+</head>
+<body data-sig="progreso-2.html">
+  <div class="stage" id="stage">
+    <img class="glich" src="assets/glich.png" alt="">
+    <main class="diseno diseno--hd">
+      <h1 class="h2-titulo" style="left:251.5px;top:102px;width:1400px">AI Duet</h1>
+      <p class="duet-t" style="left:344px;top:219px;width:1232px;text-align:center">Tocá y descubrí como te repsonde la IA</p>
+      <p class="duet-t" style="left:155px;top:435px;width:668px">AI Duet es una experiencia musical en la que podés improvisar junto a una inteligencia artificial.</p>
+      <img class="duet-ico" src="assets/n2hd/duet-musica.png" alt="" style="left:155px;top:611px">
+      <p class="duet-t" style="left:211px;top:612px;width:668px">Tocás unas notas en el piano.</p>
+      <img class="duet-ico" src="assets/n2hd/duet-destellos.png" alt="" style="left:155px;top:715px">
+      <p class="duet-t" style="left:211px;top:704px;width:614px">La IA escucha y genera una respuesta musical.</p>
+      <div class="h2-duet" id="duet" data-turno="tu" style="left:1019px;top:323px">
+        <div class="h2-turno h2-turno--tu"></div>
+        <div class="h2-turno h2-turno--ia"></div>
+        <p class="h2-turno-t h2-turno-t--tu" style="left:152px">Tu turno</p>
+        <p class="h2-turno-t h2-turno-t--ia" style="left:371px">Turno de la IA</p>
+        <p class="duet-cuenta" id="duetCuenta">Tocá 4 notas con los botones: 0 / 4</p>
+        <div class="h2-duet__caja"></div>
+        <i style="left:72px"></i><i style="left:145px"></i><i style="left:218px"></i><i style="left:291px"></i><i style="left:364px"></i><i style="left:437px"></i><i style="left:510px"></i><i style="left:583px"></i>
+        <i class="n" style="left:122px;top:165px"></i><i class="n" style="left:196px;top:165px"></i><i class="n" style="left:338px;top:165px"></i><i class="n" style="left:411px;top:165px"></i><i class="n" style="left:487px;top:165px"></i>
+      </div>      <a class="gif h2-perilla" href="progreso-2.html" style="left:1760px;top:951px;width:128px;height:119px">
+        <img src="assets/gif/como-funciona.gif" alt="Girá la perilla para seguir" style="left:-25.76%;top:-63.62%;width:138.38%;height:264.73%">
+      </a>
+    </main>
+  </div>
+  <script src="stage.js"></script>
+  <script>
+    // AI Duet: tocás 4 notas, la IA responde con una frase que sigue tu melodía y vuelve a ser tu turno.
+    (() => {
+      const duet = document.getElementById('duet'), cuenta = document.getElementById('duetCuenta');
+      const blancas = [...duet.querySelectorAll('i:not(.n)')], negras = [...duet.querySelectorAll('i.n')];
+      const MIDI_B = [60, 62, 64, 65, 67, 69, 71, 72], MIDI_N = [61, 63, 66, 68, 70];
+      const TECLAS_B = 'asdfghjk', TECLAS_N = 'wetyu';
+      const NOTAS = 4;
+      let ctx, turno = 'tu', mias = [], timers = [];
+
+      const audio = () => (ctx = ctx || new (window.AudioContext || window.webkitAudioContext)());
+      function sonar(midi, voz, dur) {
+        const a = audio(), t = a.currentTime, f = 440 * Math.pow(2, (midi - 69) / 12);
+        const g = a.createGain(); g.connect(a.destination);
+        g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(voz === 'ia' ? .09 : .12, t + .015); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+        [[voz === 'ia' ? 'sine' : 'triangle', f, 1], [voz === 'ia' ? 'triangle' : 'sine', f * 2, .25]].forEach(([tipo, fr, v]) => {
+          const o = a.createOscillator(), gv = a.createGain(); o.type = tipo; o.frequency.value = fr; gv.gain.value = v;
+          o.connect(gv).connect(g); o.start(t); o.stop(t + dur + .05);
+        });
+      }
+      const teclaDe = (midi) => { const b = MIDI_B.indexOf(midi); return b >= 0 ? blancas[b] : negras[MIDI_N.indexOf(midi)]; };
+      function encender(midi, clase, ms) { const k = teclaDe(midi); if (!k) return; k.classList.add(clase); timers.push(setTimeout(() => k.classList.remove(clase), ms)); }
+      const poner = (t) => { turno = t; duet.dataset.turno = t; };
+      const texto = (s) => { cuenta.textContent = s; };
+
+      // La IA sigue la melodía: mantiene la dirección de las últimas notas, usa el ritmo del jugador y cierra en Do.
+      function responder() {
+        poner('ia'); texto('La IA está respondiendo…');
+        const ioi = mias.slice(1).map((n, i) => n.t - mias[i].t);
+        const paso = Math.min(560, Math.max(260, ioi.length ? ioi.reduce((a, b) => a + b, 0) / ioi.length : 400));
+        let idx = Math.max(0, MIDI_B.indexOf(mias[mias.length - 1].midi));
+        if (idx === 0 && !MIDI_B.includes(mias[mias.length - 1].midi)) idx = 3;
+        const prev = mias[mias.length - 2], ult = mias[mias.length - 1];
+        let dir = Math.sign(ult.midi - prev.midi) || (idx > 3 ? -1 : 1);
+        const frase = [];
+        for (let i = 0; i < 5; i++) {
+          let s = (i % 3 === 2 ? 2 : 1) * dir;
+          if (idx + s < 0 || idx + s > 7) { dir = -dir; s = -s; }
+          idx += s; frase.push(idx);
+        }
+        frase[frase.length - 1] = idx > 3 ? 7 : 0;          // cierra en el Do más cercano
+        frase.forEach((k, i) => {
+          const cuando = 700 + i * paso, dur = i === frase.length - 1 ? 1.3 : paso / 1000 * 1.4;
+          timers.push(setTimeout(() => { sonar(MIDI_B[k], 'ia', dur); encender(MIDI_B[k], 'ia', Math.max(180, paso * .8)); texto('Notas de la IA: ' + (i + 1) + ' / ' + frase.length); }, cuando));
+        });
+        timers.push(setTimeout(() => { mias = []; poner('tu'); texto('Tocá 4 notas con los botones: 0 / ' + NOTAS); }, 700 + frase.length * paso + 1300));
+      }
+
+      function tocar(midi) {
+        if (turno !== 'tu') return;
+        sonar(midi, 'tu', 1.1); encender(midi, 'tu', 220);
+        mias.push({ midi, t: performance.now() });
+        texto('Tocá 4 notas con los botones: ' + mias.length + ' / ' + NOTAS);
+        if (mias.length >= NOTAS) { poner('ia');timers.push(setTimeout(responder, 350)); }
+      }
+
+      blancas.forEach((k, i) => k.addEventListener('pointerdown', () => tocar(MIDI_B[i])));
+      negras.forEach((k, i) => k.addEventListener('pointerdown', () => tocar(MIDI_N[i])));
+      document.addEventListener('keydown', (e) => {
+        if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
+        const c = e.key.toLowerCase(), b = TECLAS_B.indexOf(c), n = TECLAS_N.indexOf(c);
+        if (b >= 0) tocar(MIDI_B[b]); else if (n >= 0) tocar(MIDI_N[n]);
+      });
+      // Botones de la consola 1 a 8 = las 8 teclas blancas (los llama consola.js).
+      window.alBoton = (n) => { if (n >= 1 && n <= 8) tocar(MIDI_B[n - 1]); };
+      window.addEventListener('pagehide', () => timers.forEach(clearTimeout));
+    })();
+  </script>
+  <script>
+    // Acá no se avanza con un clic (el pianito se toca): solo con la perilla o la flecha derecha.
+    document.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') irA('progreso-2.html'); });
+  </script>
+  <script src="consola.js"></script>
+</body>
+</html>

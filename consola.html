@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Google Magenta | Consola</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: #121212; overflow: hidden; font-family: 'JetBrains Mono', ui-monospace, Consolas, monospace; }
+
+    /* Las pantallas de la infografía se muestran acá adentro, a pantalla completa. */
+    #pantalla { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #121212; }
+
+    /* Panel chico del Arduino (arriba a la derecha). */
+    /* En la presentación el panel no se ve: el Arduino se conecta solo. Para verlo (primera vez, o si hay que diagnosticar) abrir consola.html?panel */
+    .consola { display: none; }
+    body.panel .consola { display: flex; }
+    .consola { position: fixed; top: 10px; right: 10px; z-index: 10; flex-direction: column; align-items: flex-end; gap: 6px; color: #fff; font-size: 12px; }
+    .consola button {
+      font: inherit; color: #fff; cursor: pointer; border-radius: 999px; padding: 7px 14px;
+      background: rgba(255, 61, 191, .25); border: 1px solid #ff3dbf; backdrop-filter: blur(4px);
+    }
+    .consola button:hover { background: rgba(255, 61, 191, .5); }
+    .consola .chip { opacity: .35; transition: opacity .2s; background: rgba(0, 0, 0, .45); border-color: rgba(255, 255, 255, .25); }
+    .consola .chip:hover { opacity: 1; }
+    .consola .chip::before { content: '● '; color: #5dffa2; }
+    .consola .aviso { max-width: 320px; text-align: right; background: rgba(0, 0, 0, .6); padding: 6px 10px; border-radius: 8px; line-height: 1.4; }
+    .consola .monitor { width: 340px; max-height: 240px; overflow: auto; background: rgba(0, 0, 0, .75); padding: 8px 10px; border-radius: 8px; line-height: 1.5; white-space: pre-wrap; }
+    [hidden] { display: none !important; }
+
+    /* Aviso "Se desconectó un cable": tapa la pantalla (que queda intacta atrás) hasta que vuelvan a enchufar. Lienzo de 1920x1080 escalado. */
+    #cable { position: fixed; inset: 0; z-index: 5; background: #121212; overflow: hidden; }
+    #cable-lienzo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+    #cable-lienzo > * { position: absolute; }
+    .cd-halo { left: 60px; top: 733px; width: 1800px; height: 1000px; display: block; }
+    .cd-jack { left: 1279px; top: 162px; width: 170px; height: 170px; box-sizing: border-box; border: 2px dashed #9d96c8; border-radius: 85px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .cd-jack img { width: 90px; height: 90px; display: block; }
+    .cd-titulo { left: 1035px; top: 400px; width: 658px; margin: 0; text-align: center; color: #fff; font: 900 56px/normal 'Orbitron', sans-serif; }
+    .cd-mascota { left: 208px; top: 202px; width: 577px; height: 644px; overflow: hidden; }
+    .cd-mascota img { position: absolute; display: block; max-width: none; left: -9.19%; top: -16.08%; width: 109.19%; height: 138.37%; }
+    .cd-pildora { left: 1184px; top: 677px; box-sizing: border-box; display: flex; align-items: center; gap: 18px; padding: 10px 34px 10px 10px; border: 2.5px solid #ff3dbf; border-radius: 999px; background: #ff3dbf; filter: drop-shadow(0 0 18px rgba(224, 64, 251, .75)); }
+    .cd-pildora i { flex: none; width: 56px; height: 56px; border-radius: 50%; background: #ff3dbf; }
+    .cd-pildora span { color: #fff; font: 700 18px/1.2 'Orbitron', sans-serif; letter-spacing: 1.08px; white-space: nowrap; }
+    .cd-enchufe { left: 1207px; top: 695px; width: 53px; height: 46px; overflow: hidden; }
+    .cd-enchufe img { position: absolute; display: block; max-width: none; left: -43.13%; top: -89.68%; width: 196.12%; height: 317.46%; }
+  </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- allow="autoplay": las pantallas con sonido (piano, pads) pueden tocar sin un clic previo dentro del iframe -->
+  <iframe id="pantalla" src="index.html" allow="autoplay; fullscreen" title="Infografía Google Magenta"></iframe>
+
+  <!-- Cable desenchufado en medio de un núcleo (ver consola-shell.js) -->
+  <div id="cable" hidden aria-live="polite">
+    <div id="cable-lienzo">
+      <img class="cd-halo" src="assets/cable/halo.svg" alt="">
+      <div class="cd-jack"><img src="assets/cable/jack.svg" alt=""></div>
+      <h1 class="cd-titulo">SE DESCONECTÓ UN CABLE</h1>
+      <div class="cd-mascota"><img src="assets/cable/mascota-desconectado.png" alt="Mascota de Google Magenta con un cable desconectado"></div>
+      <div class="cd-pildora"><i></i><span>CONECTÁ DE NUEVO</span></div>
+      <div class="cd-enchufe"><img src="assets/cable/boton-conecta.png" alt=""></div>
+    </div>
+  </div>
+
+  <div class="consola" id="consola">
+    <button id="btn-conectar" type="button">Conectar Arduino</button>
+    <button id="btn-chip" class="chip" type="button" hidden>Arduino</button>
+    <div class="aviso" id="aviso" hidden></div>
+    <div class="monitor" id="monitor" hidden></div>
+    <button id="btn-desconectar" type="button" hidden>Desconectar</button>
+  </div>
+
+  <script src="consola-shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,252 @@
+/* Núcleo 2 a 1920x1080 (frames del Figma "Cómo interactúa" / "Aplicaciones de Magenta" / Piano Genie / AI Duet / ¡Ahora te toca!) */
+
+html, body, .stage { background: #121212; }
+
+.diseno--hd .h2-titulo {
+  position: absolute;
+  text-align: center;
+  font: italic 700 64px/1.5 'Chakra Petch', sans-serif;
+  letter-spacing: -1.472px;
+  text-transform: uppercase;
+  color: #4f7bff;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, .5);
+  white-space: nowrap;
+}
+.diseno--hd .h2-titulo--grande { font-size: 84px; line-height: 1.1; letter-spacing: .84px; }
+.diseno--hd .abs { position: absolute; }
+.diseno--hd .abs img { display: block; }
+.diseno--hd .h2-bajada {
+  position: absolute;
+  text-align: center;
+  font: 400 34px/1.3 'Chakra Petch', sans-serif;
+  letter-spacing: 0;
+  color: #fff;
+}
+.diseno--hd .h2-rosa, .diseno--hd .h2-titulo.h2-rosa { color: #ff3dbf; }
+.diseno--hd .h2-azul { color: #4f7bff; }
+.diseno--hd .h2-lila { color: #dcd6f2; }
+
+/* Texto grande en Orbitron Bold (Piano Genie, AI Duet, descripciones) */
+.diseno--hd .h2-t {
+  position: absolute;
+  font: 400 34px/1.3 'Chakra Petch', sans-serif;
+  color: #dcd6f2;
+}
+.diseno--hd .h2-t--centro { text-align: center; }
+
+/* Gif de la perilla: pasa a la otra pantalla */
+.diseno--hd .h2-perilla { display: block; pointer-events: auto; cursor: pointer; }
+
+/* ---------- Tabs del slider ---------- */
+.diseno--hd .n2-nav { position: absolute; left: 315px; width: 228px; height: 342px; }
+.diseno--hd .h2-slider { position: absolute; width: 91px; height: 342px; pointer-events: none; }
+.diseno--hd .h2-pista { position: absolute; left: 0; top: 0; width: 91px; height: 342px; display: block; }
+/* El pulgar se desliza hasta la tab elegida (y sigue al slider real: ver consola.js) */
+.diseno--hd .h2-pulgar { position: absolute; left: 0; width: 91px; height: 48px; display: block; transition: top .5s cubic-bezier(.25, .1, .2, 1); will-change: top; }
+.diseno--hd .h2-tab {
+  position: absolute;
+  left: 0;
+  width: 228px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 61, 191, .5);
+  border-radius: 10px;
+  background: rgba(255, 61, 191, .18);
+  font: 700 20px/normal 'Orbitron', sans-serif;
+  letter-spacing: 1.2px;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: top .35s cubic-bezier(.16, 1, .3, 1), height .35s cubic-bezier(.16, 1, .3, 1), background .3s, box-shadow .3s, border-color .3s, color .3s;
+}
+.diseno--hd .h2-tab.on {
+  border-color: #4f7bff;
+  background: rgba(79, 123, 255, .33);
+  box-shadow: 0 0 20px #4f7bff;
+}
+
+/* Pestaña ya pasada o visitada: apagada (Figma 1105:2081, variante 2) */
+.diseno--hd .h2-tab.vista:not(.on) {
+  border-color: rgba(255, 61, 191, .34);
+  background: rgba(255, 61, 191, .04);
+  box-shadow: none;
+  color: rgba(255, 255, 255, .5);
+}
+
+/* ---------- ¿Cómo interactúa?: tres tarjetas ---------- */
+.diseno--hd .n2-grupo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none; }
+.diseno--hd .h2-card {
+  position: absolute;
+  top: 443px;
+  width: 310px;
+  height: 342px;
+  border: 1px solid #4f7bff;
+  background: rgba(0, 0, 0, .15);
+  transition: background .35s, box-shadow .35s, border-color .35s;
+}
+.diseno--hd .h2-card--3 { background: rgba(0, 0, 0, .12); }
+.diseno--hd .h2-card.on {
+  border-width: 2px;
+  background: rgba(87, 4, 195, .5);
+  box-shadow: 0 0 50px rgba(79, 123, 255, .4);
+}
+.diseno--hd .h2-etq {
+  position: absolute;
+  top: 483px;
+  width: 400px;
+  text-align: center;
+  font: 400 24px/1.4 'Chakra Petch', sans-serif;
+  color: #ff3dbf;
+  white-space: nowrap;
+}
+.diseno--hd .h2-pie {
+  position: absolute;
+  top: 703px;
+  width: 400px;
+  text-align: center;
+  font: 400 24px/1.4 'Chakra Petch', sans-serif;
+  color: #fff;
+  white-space: nowrap;
+}
+.diseno--hd .h2-img { position: absolute; display: block; max-width: none; pointer-events: none; }
+.diseno--hd .h2-piano { position: absolute; left: 671px; top: 563px; width: 253px; height: 87px; }
+.diseno--hd .h2-piano i { position: absolute; background: #fff; }
+.diseno--hd .h2-piano i.az { background: #4f7bff; }
+.diseno--hd .h2-piano i.n { background: #06040f; }
+.diseno--hd .h2-notas { position: absolute; left: 1473px; top: 563px; width: 253px; height: 88px; }
+.diseno--hd .h2-notas i { position: absolute; border-radius: 2px; background: #4f7bff; opacity: .1; }
+.diseno--hd .h2-notas--cian i { background: #60f2ff; }
+/* Gráficos animados tipo gif, cuadro por cuadro como las variantes del Figma (1105:1638, 782:2106, 782:2234).
+   Cada uno arranca (clase .corre) cuando se elige su pestaña y sigue andando en las siguientes. */
+.diseno--hd .h2-piano.corre i.az { animation: n2-piano 1.8s steps(1, end) infinite; }
+@keyframes n2-piano { 0% { opacity: 1; } 33.3% { opacity: .4; } 66.6% { opacity: .2; } 100% { opacity: .2; } }
+.diseno--hd .h2-tf { opacity: 0; }
+.diseno--hd .h2-tf--1 { opacity: 1; }
+.diseno--hd .h2-tf.corre { animation-duration: 1.2s; animation-delay: -.4s; animation-timing-function: steps(1, end); animation-iteration-count: infinite; }      /* arranca ya en el 2.º cuadro: el cambio se ve al instante */
+.diseno--hd .h2-tf--1.corre { animation-name: n2-tf1; }
+.diseno--hd .h2-tf--2.corre { animation-name: n2-tf2; }
+.diseno--hd .h2-tf--3.corre { animation-name: n2-tf3; }
+@keyframes n2-tf1 { 0% { opacity: 1; } 33.3% { opacity: 0; } 66.6% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes n2-tf2 { 0% { opacity: 0; } 33.3% { opacity: 1; } 66.6% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes n2-tf3 { 0% { opacity: 0; } 33.3% { opacity: 0; } 66.6% { opacity: 1; } 100% { opacity: 1; } }
+.diseno--hd .h2-notas.corre i { animation: n2-gen 2.4s steps(1, end) infinite; }
+@keyframes n2-gen { 0% { opacity: .1; } 16.6% { opacity: .2; } 33.3% { opacity: .4; } 50% { opacity: .6; } 66.6% { opacity: .8; } 83.3% { opacity: 1; } 100% { opacity: 1; } }
+/* ---------- Aplicaciones de Magenta ---------- */
+.diseno--hd .h2-caja {
+  position: absolute;
+  left: 653px;
+  top: 410px;
+  width: 1102px;
+  height: 534px;
+  border: 1px solid #4f7bff;
+  background: rgba(79, 123, 255, .08);
+}
+.diseno--hd .h2-nombre {
+  position: absolute;
+  top: 492px;
+  width: 900px;
+  text-align: center;
+  font: 700 64px/1.1 'Orbitron', sans-serif;
+  letter-spacing: .64px;
+  color: #fff;
+  white-space: nowrap;
+}
+.diseno--hd .h2-desc {
+  position: absolute;
+  top: 576px;
+  width: 448px;
+  font: 400 28px/1.3 'Chakra Petch', sans-serif;
+  color: #dcd6f2;
+}
+.diseno--hd .h2-herr { position: absolute; font: 400 28px/1.35 'Chakra Petch', sans-serif; color: #fff; white-space: nowrap; }
+.diseno--hd .h2-herr--azul { color: #4f7bff; font: 700 23px/1.35 'Orbitron', sans-serif; }
+.diseno--hd .h2-panel {
+  position: absolute;
+  border: 1px solid #a166f4;
+  background: rgba(106, 0, 255, .2);
+  box-shadow: 0 0 20px #6a00ff;
+}
+.diseno--hd .h2-temp { position: absolute; top: 826px; width: 135px; height: 32px; }
+.diseno--hd .h2-temp i { position: absolute; }
+.diseno--hd .h2-temp--baja i { background: #ff3dbf; box-shadow: 0 0 5px #ff3dbf; }
+.diseno--hd .h2-temp--alta i { background: #26c3d1; box-shadow: 0 0 5px #26c3d1; }
+.diseno--hd .h2-vlinea { position: absolute; width: 4px; background: #fff; }
+.diseno--hd .h2-vlinea::after { content: ""; position: absolute; left: -7px; bottom: -2px; width: 14px; height: 14px; border-right: 4px solid #fff; border-bottom: 4px solid #fff; transform: rotate(45deg) translate(-4px, -4px); }
+.diseno--hd .h2-nota { position: absolute; border-radius: 2px; background: #ff3dbf; box-shadow: 0 0 9.6px #ff3dbf; }
+.diseno--hd .h2-blur { position: absolute; left: 1243px; top: 444px; width: 400px; height: 291px; pointer-events: none; }
+.diseno--hd .h2-blur div { position: absolute; left: 14%; right: 13%; top: 0; aspect-ratio: 352 / 351; filter: blur(2px); }
+.diseno--hd .h2-blur img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; mix-blend-mode: difference; opacity: .64; }
+
+/* Notas de Interpolación */
+.diseno--hd .h2-nm { position: absolute; }
+.diseno--hd .h2-nm i { position: absolute; border-radius: 10px; }
+.diseno--hd .h2-nm .m { background: #ff3dbf; }
+.diseno--hd .h2-nm .c { background: #60f2ff; }
+.diseno--hd .h2-nm .g { background: linear-gradient(#60f2ff, #ff3dbf); }
+.diseno--hd .h2-ab {
+  position: absolute;
+  top: 518px;
+  width: 18px;
+  height: 34px;
+  text-align: center;
+  font: 700 20px/1.1 'Orbitron', sans-serif;
+  letter-spacing: .2px;
+}
+.diseno--hd .h2-linea { position: absolute; display: flex; align-items: center; justify-content: center; }
+.diseno--hd .h2-linea > div { position: relative; flex: none; width: 107.027px; height: 55.498px; }
+.diseno--hd .h2-linea img { position: absolute; display: block; max-width: none; left: -18.98%; top: -36.94%; width: 137.88%; height: 173.88%; }
+
+/* ---------- Piano Genie ---------- */
+.diseno--hd .h2-genie { position: absolute; left: 741px; top: 342px; width: 441px; height: 452px; }
+.diseno--hd .h2-genie__caja { position: absolute; left: 3.4%; right: 2.49%; top: 0; bottom: 53.76%; border: 3px solid #ff3dbf; border-radius: 40px; }
+.diseno--hd .h2-genie .b { position: absolute; }
+.diseno--hd .h2-genie .b img { position: absolute; display: block; max-width: none; inset: -17.5%; width: 135%; height: 135%; }
+.diseno--hd .h2-genie__teclas { position: absolute; left: 5.44%; right: 1.59%; top: 61.73%; bottom: .66%; overflow: hidden; }
+.diseno--hd .h2-genie__teclas i { position: absolute; top: 0; height: 170px; background: #fff; }
+.diseno--hd .h2-genie__teclas i.n { height: 95px; width: 26px; background: #06040f; }
+
+/* ---------- AI Duet ---------- */
+.diseno--hd .h2-duet { position: absolute; left: 599px; top: 334px; width: 722px; height: 415px; }
+.diseno--hd .h2-duet__caja { position: absolute; left: 0; top: 112px; width: 722px; height: 303px; border: 3px solid #4f7bff; border-radius: 20px; }
+.diseno--hd .h2-duet i { position: absolute; top: 165px; width: 67px; height: 197px; background: #fff; }
+.diseno--hd .h2-duet i.n { width: 40px; height: 114px; background: #06040f; }
+.diseno--hd .h2-turno {
+  position: absolute;
+  top: 0;
+  height: 53px;
+  border: 2px solid;
+  border-radius: 10px;
+}
+.diseno--hd .h2-turno--tu { left: 140px; width: 148px; background: rgba(79, 123, 255, .15); border-color: rgba(79, 123, 255, .5); }
+.diseno--hd .h2-turno--ia { left: 359px; width: 224px; background: rgba(255, 61, 191, .15); border-color: rgba(255, 61, 191, .5); }
+.diseno--hd .h2-turno-t { position: absolute; top: 11px; font: 700 26px/1.35 'Orbitron', sans-serif; color: #fff; white-space: nowrap; }
+
+/* El gif de la perilla aparece después de un rato, para dar tiempo a leer sin molestar */
+.diseno--hd .h2-perilla,
+.tr-play .diseno.diseno--hd > .h2-perilla { animation: h2-gif-aparece .9s cubic-bezier(.16, 1, .3, 1) 5s backwards; }
+@keyframes h2-gif-aparece { from { opacity: 0; translate: 0 22px; scale: .9; } }
+
+/* ---------- AI Duet: el pianito se toca ---------- */
+.diseno--hd .h2-duet i { cursor: pointer; pointer-events: auto; transition: background .08s, box-shadow .08s; }
+.diseno--hd .h2-duet i.tu { background: #4f7bff; box-shadow: 0 0 24px #4f7bff; }
+.diseno--hd .h2-duet i.ia { background: #ff3dbf; box-shadow: 0 0 24px #ff3dbf; }
+.diseno--hd .h2-turno, .diseno--hd .h2-turno-t { transition: opacity .35s ease, box-shadow .35s ease; }
+.diseno--hd .h2-duet[data-turno="tu"] .h2-turno--ia, .diseno--hd .h2-duet[data-turno="tu"] .h2-turno-t--ia,
+.diseno--hd .h2-duet[data-turno="ia"] .h2-turno--tu, .diseno--hd .h2-duet[data-turno="ia"] .h2-turno-t--tu { opacity: .3; }
+.diseno--hd .h2-duet[data-turno="tu"] .h2-turno--tu { box-shadow: 0 0 22px rgba(79, 123, 255, .6); }
+.diseno--hd .h2-duet[data-turno="ia"] .h2-turno--ia { box-shadow: 0 0 22px rgba(255, 61, 191, .6); }
+.diseno--hd .duet-cuenta { position: absolute; left: 0; top: 66px; width: 722px; margin: 0; text-align: center; font: 400 20px/normal 'Chakra Petch', sans-serif; color: #d9d3dc; }
+.diseno--hd .duet-t { position: absolute; margin: 0; font: 400 34px/normal 'Chakra Petch', sans-serif; color: #fff; }
+.diseno--hd .duet-ico { position: absolute; width: 45px; height: 45px; object-fit: contain; pointer-events: none; }
+
+/* Piano Genie (Figma 1156:2518) */
+.diseno--hd .gi-t { position: absolute; margin: 0; font: 400 34px/28.5px 'Chakra Petch', sans-serif; color: #fff; }
+.diseno--hd .gi-n { position: absolute; width: 219px; margin: 0; font: 700 34px/1.35 'Orbitron', sans-serif; letter-spacing: 2.04px; color: #ff3dbf; white-space: nowrap; }
+.diseno--hd .gi-flecha { position: absolute; width: 51px; height: 51px; }
+.diseno--hd .gi-flecha img { position: absolute; display: block; max-width: none; inset: -24.51% -20.34%; width: 140.68%; height: 149.02%; }
+.diseno--hd .gi-botones { position: absolute; width: 493px; height: 257px; display: block; }
+
+/* Piano Genie: la flecha entre 8 botones y 88 teclas apunta a la derecha */
+.diseno--hd .gi-flecha img { transform: rotate(-90deg); }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="transicion.js"></script>
+  <title>Ahora te toca a vos | Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,700;1,700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="n3.css">
+  <link rel="stylesheet" href="transicion.css">
+  <style>
+    .tv-titulo { position: absolute; left: 0; right: 0; top: 116px; text-align: center; font: italic 700 94px/79.8px 'Chakra Petch', sans-serif; letter-spacing: -3.36px; color: #f4f0f5; text-transform: uppercase; white-space: nowrap; }
+    .tv-mascota { position: absolute; left: 755px; top: 265px; width: 409px; height: 521px; overflow: hidden; pointer-events: none; }
+    .tv-mascota img { position: absolute; display: block; max-width: none; left: -12.34%; top: -24.02%; width: 126.6%; height: 140.38%; }
+    .tv-texto { position: absolute; left: 511px; top: 822px; width: 898px; text-align: center; font: 400 32px/28.5px 'Chakra Petch', sans-serif; color: #d9d3dc; }
+    .tv-texto b { font-weight: 400; color: #ff3dbf; }
+    .tv-modo { position: absolute; left: 811px; top: 939px; width: 763px; font: italic 700 44px/28.5px 'Chakra Petch', sans-serif; color: #ff3dbf; white-space: nowrap; }
+  </style>
+</head>
+<body data-sig="elegi-cancion.html">
+  <div class="stage" id="stage">
+    <img class="glich" src="assets/n1hd/fondo.png" alt="">
+    <main class="diseno diseno--hd">
+      <h1 class="tv-titulo">Modo productor desbloqueado</h1>
+      <div class="tv-mascota"><img src="assets/resultado/mascota-productor.png" alt="Mascota de Google Magenta tocando el teclado"></div>
+      <p class="tv-texto">Ya viste cómo funciona Magenta y cómo interactúa con las personas. Ahora probalo:<b> elegí una canción</b>, tocá las primeras notas y dejá que la IA la termine.</p>
+      <p class="tv-modo">¡FELICIDADES!</p>
+    </main>
+    <a class="gif h2-perilla" id="gifPerilla" href="elegi-cancion.html"><img src="assets/gif/como-funciona.gif" alt="Girá la perilla para seguir"></a>
+  </div>
+  <script src="stage.js"></script>
+  <script src="consola.js"></script>
+</body>
+</html>

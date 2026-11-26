@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="279.998" height="16.5" viewBox="0 0 279.998 16.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 107">
+<path id="Vector" d="M235.789 12.75C237.743 12.75 239.326 10.7353 239.326 8.25002C239.326 5.76474 237.743 3.75002 235.789 3.75002C233.836 3.75002 232.252 5.76474 232.252 8.25002C232.252 10.7353 233.836 12.75 235.789 12.75Z" fill="#C9A8FF"/>
+<path id="Vector_2" d="M253.475 1.50002L259.369 8.25002L253.475 15" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#C9A8FF"/>
+<g id="Group 106">
+<path id="Vector_3" d="M2.65322 8.25002H131.453H181.558H274.106" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint0_linear_0_539)"/>
+<path id="Vector_4" d="M2.94736 12C4.57515 12 5.89473 10.3211 5.89473 8.25002C5.89473 6.17895 4.57515 4.50002 2.94736 4.50002C1.31958 4.50002 0 6.17895 0 8.25002C0 10.3211 1.31958 12 2.94736 12Z" fill="#9B6BFF" fill-opacity="0.5"/>
+<path id="Vector_5" d="M94.9072 12.75C96.8606 12.75 98.4441 10.7353 98.4441 8.25002C98.4441 5.76474 96.8606 3.75002 94.9072 3.75002C92.9539 3.75002 91.3704 5.76474 91.3704 8.25002C91.3704 10.7353 92.9539 12.75 94.9072 12.75Z" fill="#C9A8FF"/>
+<path id="Vector_6" d="M274.103 15.75C277.359 15.75 279.998 12.3922 279.998 8.25002C279.998 4.10789 277.359 0.750021 274.103 0.750021C270.848 0.750021 268.208 4.10789 268.208 8.25002C268.208 12.3922 270.848 15.75 274.103 15.75Z" fill="#9B6BFF"/>
+<path id="Vector_7" d="M274.105 11.25C275.407 11.25 276.463 9.90688 276.463 8.25002C276.463 6.59317 275.407 5.25002 274.105 5.25002C272.803 5.25002 271.747 6.59317 271.747 8.25002C271.747 9.90688 272.803 11.25 274.105 11.25Z" fill="white"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_539" x1="0.000595644" y1="-666.75" x2="274.106" y2="-666.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#9B6BFF" stop-opacity="0.18"/>
+<stop offset="0.6" stop-color="#9B6BFF" stop-opacity="0.75"/>
+<stop offset="1" stop-color="#C9A8FF"/>
+</linearGradient>
+</defs>
+</svg>

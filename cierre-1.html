@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="transicion.js"></script>
+  <title>Resultado del quiz | Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="transicion.css">
+  <style>
+    html, body, .stage { background: #121212; }
+    .rs-mascota { position: absolute; pointer-events: none; }
+    .rs-mascota img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .rs-acertaste { position: absolute; left: 1151px; top: 296px; font: 700 64px/normal 'Orbitron', sans-serif; color: #fff; text-shadow: -12px 12px 4.8px #7250ae; white-space: nowrap; }
+    .rs-puntaje { position: absolute; left: 1240px; top: 383px; font: 900 64px/normal 'Orbitron', sans-serif; color: #fff; text-shadow: -20px 20px 8px #7250ae; white-space: nowrap; }
+    .rs-nivel { position: absolute; font: 400 40px/normal 'Orbitron', sans-serif; color: #fff; white-space: nowrap; }
+    .diseno--hd .pildora-paso { left: 0; right: 0; top: 886px; margin: 0 auto; }
+  </style>
+</head>
+<body data-sig="crea-tu-musica.html">
+  <div class="stage" id="stage">
+    <img class="glich" src="assets/n1hd/fondo.png" alt="">
+    <main class="diseno diseno--hd">
+      <div class="rs-mascota" id="mascota"><img id="mascotaImg" src="assets/resultado/mascota-0-2.png" alt="Mascota de Google Magenta"></div>
+      <p class="rs-acertaste">Acertaste</p>
+      <p class="rs-puntaje"><span id="puntaje">4</span> / 5</p>
+      <p class="rs-nivel" id="nivel">BUENO</p>
+      <div class="pildora-paso" style="--p-bg:rgba(255,61,191,.16);--p-c:#ff3dbf;--p-g:rgba(255,61,191,.45)">
+        <span class="pildora-paso__icono"><span class="tut-ico" style="width:43px;height:42px"><img src="assets/equipo/tut-perilla.png" alt="" style="left:-144.11%;top:-280.58%;width:417.38%;height:609.53%"></span></span>
+        <span class="pildora-paso__texto">GIRÁ LA PERILLA PARA AVANZAR</span>
+      </div>
+    </main>
+  </div>
+  <script src="stage.js"></script>
+  <script>
+    // Resultados guardados por el quiz (sin quiz previo se muestra el ejemplo del diseño: 4/5).
+    let res;
+    try { res = JSON.parse(sessionStorage.getItem('quizResultados')); } catch (e) { res = null; }
+    if (!Array.isArray(res) || res.length !== 5) res = [true, true, false, true, true];
+    const aciertos = res.filter(Boolean).length;
+
+    // Una pantalla por puntaje (mascota y texto de nivel colocados como en el diseño, a 1920x1080).
+    const PANTALLAS = [
+      { img: 'mascota-0-2', mascota: [233, -19, 695, 983],  nivel: 'CRÍTICO',    pos: [1240, 550] },
+      { img: 'mascota-0-2', mascota: [252, -48, 695, 983],  nivel: 'CRÍTICO',    pos: [1240, 550] },
+      { img: 'mascota-0-2', mascota: [252, -76, 695, 983],  nivel: 'CRÍTICO',    pos: [1240, 550] },
+      { img: 'mascota-3-4', mascota: [195, 3, 672, 950],    nivel: 'ACEPTABLE',  pos: [1187, 540] },
+      { img: 'mascota-3-4', mascota: [224, 14, 672, 950],   nivel: 'BUENO',      pos: [1246, 515] },
+      { img: 'mascota-5',   mascota: [225, 41, 670, 947],   nivel: 'EXCELENTE',  pos: [1189, 515] },
+    ];
+    const p = PANTALLAS[aciertos];
+    document.getElementById('puntaje').textContent = aciertos;
+    const m = document.getElementById('mascota');
+    m.style.cssText = `left:${p.mascota[0]}px;top:${p.mascota[1]}px;width:${p.mascota[2]}px;height:${p.mascota[3]}px`;
+    document.getElementById('mascotaImg').src = `assets/resultado/${p.img}.png`;
+    const nivel = document.getElementById('nivel');
+    nivel.textContent = p.nivel;
+    nivel.style.left = p.pos[0] + 'px';
+    nivel.style.top = p.pos[1] + 'px';
+
+    // Avanza girando la perilla (consola.js) o con un toque en pantalla.
+    document.addEventListener('click', () => irA('crea-tu-musica.html'));
+  </script>
+  <script src="consola.js"></script>
+</body>
+</html>

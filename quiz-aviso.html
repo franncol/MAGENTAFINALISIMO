@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="transicion.js"></script>
+  <title>Poné a prueba tus conocimientos | Google Magenta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,700&family=JetBrains+Mono:wght@400;700&family=Orbitron:wght@400;600;700;900&family=Russo+One&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="n1-hd.css">
+  <link rel="stylesheet" href="quiz-hd.css">
+  <link rel="stylesheet" href="n3.css">
+  <link rel="stylesheet" href="transicion.css">
+</head>
+<body data-sig="quiz-intro.html">
+  <div class="stage" id="stage">
+    <img class="glich qa-fondo" src="assets/n3/fondo-quiz-aviso.png" alt="">
+    <main class="diseno diseno--hd">
+      <h1 class="qa-titulo"><span class="qa-azul">ANTES DE PRODUCIR, </span><span class="qa-rosa">PONETE A PRUEBA!</span></h1>
+      <p class="qa-texto">Ya descubriste como la funciona inteligencia artificial y transforma la música. Ahora es momento de <span class="qa-rosa">demostrar</span> cuanto aprendiste.</p>
+      <div class="qa-mascota"><img src="assets/n3/mascota-brazos.png" alt="Mascota de Google Magenta"></div>
+      <a class="qh-pildora qa-pie" href="quiz-intro.html">
+        <span class="qh-pildora__icono"><img src="assets/quiz/icono-pad.svg" alt=""></span>
+        <span class="qh-pildora__texto">TOCA CUALQUIER BOTÓN</span>
+      </a>
+    </main>
+  </div>
+  <script src="stage.js"></script>
+  <script>
+    // Cualquier botón (teclas 1 a 4) pasa a la intro del quiz; cada intento del quiz arranca de cero.
+    sessionStorage.removeItem('quizParcial');
+    document.addEventListener('keydown', (e) => { if (/^[1-4]$/.test(e.key)) irA('quiz-intro.html'); });
+  </script>
+  <script src="consola.js"></script>
+</body>
+</html>
